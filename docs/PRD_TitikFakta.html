@@ -1,0 +1,2659 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRD TitikFakta — Product Requirements Document</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f0e0d;
+  --paper: #faf8f4;
+  --cream: #f2ede4;
+  --red: #c0392b;
+  --red-dark: #96281b;
+  --gold: #b8860b;
+  --gray-light: #e8e2d8;
+  --gray-mid: #9c9488;
+  --gray-dark: #4a4540;
+  --blue-link: #1a4f7a;
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --display: 'Playfair Display', Georgia, serif;
+  --sidebar-w: 260px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.75;
+  display: flex;
+}
+
+/* ─── SIDEBAR ─── */
+#sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  background: var(--ink);
+  color: var(--paper);
+  overflow-y: auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 2rem;
+}
+
+#sidebar::-webkit-scrollbar { width: 4px; }
+#sidebar::-webkit-scrollbar-thumb { background: var(--gray-dark); border-radius: 2px; }
+
+.sidebar-brand {
+  padding: 1.5rem 1.25rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-brand .logo-mark {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: var(--red);
+  letter-spacing: -0.5px;
+}
+.sidebar-brand .doc-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--gray-mid);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.nav-section-title {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray-mid);
+  padding: 1.2rem 1.25rem 0.4rem;
+}
+
+#sidebar nav a {
+  display: block;
+  padding: 0.3rem 1.25rem;
+  font-family: var(--serif);
+  font-size: 0.78rem;
+  color: rgba(250,248,244,0.65);
+  text-decoration: none;
+  line-height: 1.4;
+  transition: color 0.15s, background 0.15s;
+  border-left: 2px solid transparent;
+}
+#sidebar nav a:hover {
+  color: var(--paper);
+  background: rgba(255,255,255,0.05);
+  border-left-color: var(--red);
+}
+#sidebar nav a.active {
+  color: var(--paper);
+  border-left-color: var(--red);
+  background: rgba(192,57,43,0.12);
+}
+
+/* ─── MAIN CONTENT ─── */
+#main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* ─── TOP HEADER ─── */
+.doc-header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 4rem 5rem 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.doc-header::before {
+  content: 'TITIKFAKTA';
+  position: absolute;
+  top: -1rem; right: -1rem;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 9rem;
+  color: rgba(255,255,255,0.04);
+  letter-spacing: -4px;
+  pointer-events: none;
+  line-height: 1;
+}
+.doc-header .stamp {
+  display: inline-block;
+  border: 2px solid var(--red);
+  color: var(--red);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 2.5px;
+  padding: 0.25rem 0.75rem;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.doc-header h1 {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 3.5rem;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  color: var(--paper);
+}
+.doc-header h1 span { color: var(--red); }
+.doc-header .subtitle {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: rgba(250,248,244,0.6);
+  margin-top: 0.75rem;
+  font-style: italic;
+}
+.doc-meta {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.doc-meta-item { display: flex; flex-direction: column; gap: 2px; }
+.doc-meta-item .label {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray-mid);
+}
+.doc-meta-item .value {
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  color: var(--paper);
+}
+
+/* ─── CONTENT SECTIONS ─── */
+.content-wrap {
+  max-width: 960px;
+  padding: 3rem 5rem 6rem;
+}
+
+section { margin-bottom: 4rem; scroll-margin-top: 1.5rem; }
+
+h2.section-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.9rem;
+  color: var(--ink);
+  border-bottom: 3px solid var(--red);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+h2.section-title .sec-num {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--red);
+  letter-spacing: 2px;
+  font-weight: 500;
+  background: rgba(192,57,43,0.08);
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+}
+
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--ink);
+  margin: 2rem 0 0.75rem;
+  letter-spacing: -0.3px;
+}
+
+h4 {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--red-dark);
+  margin: 1.5rem 0 0.5rem;
+}
+
+p { margin-bottom: 1rem; }
+
+ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+li { margin-bottom: 0.3rem; }
+ul li::marker { color: var(--red); }
+
+strong { font-weight: 600; color: var(--ink); }
+em { color: var(--gray-dark); }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.82em;
+  background: var(--cream);
+  color: var(--red-dark);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  border: 1px solid var(--gray-light);
+}
+
+pre {
+  background: var(--ink);
+  color: #c8e6c9;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: 1rem 0;
+  line-height: 1.6;
+}
+pre code { background: none; border: none; padding: 0; color: inherit; }
+
+/* ─── CALLOUTS ─── */
+.callout {
+  border-left: 4px solid var(--red);
+  background: rgba(192,57,43,0.05);
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  border-radius: 0 4px 4px 0;
+}
+.callout.info { border-color: var(--blue-link); background: rgba(26,79,122,0.05); }
+.callout.warning { border-color: var(--gold); background: rgba(184,134,11,0.05); }
+.callout .callout-title {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  color: var(--red);
+}
+.callout.info .callout-title { color: var(--blue-link); }
+.callout.warning .callout-title { color: var(--gold); }
+.callout p { margin: 0; font-size: 0.9rem; }
+
+/* ─── TABLES ─── */
+.table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+thead { background: var(--ink); color: var(--paper); }
+thead th {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  white-space: nowrap;
+}
+tbody tr { border-bottom: 1px solid var(--gray-light); }
+tbody tr:nth-child(even) { background: var(--cream); }
+tbody tr:hover { background: rgba(192,57,43,0.04); }
+tbody td { padding: 0.6rem 0.9rem; vertical-align: top; }
+.badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.badge-yes { background: #e8f5e9; color: #2e7d32; }
+.badge-no { background: #fce4ec; color: #c62828; }
+.badge-partial { background: #fff8e1; color: #f57f17; }
+.badge-own { background: #e3f2fd; color: #1565c0; }
+.badge-red { background: rgba(192,57,43,0.1); color: var(--red-dark); }
+.badge-gray { background: var(--gray-light); color: var(--gray-dark); }
+
+/* ─── FEATURE CARDS ─── */
+.feature-card {
+  border: 1px solid var(--gray-light);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+  margin: 1rem 0;
+  background: white;
+}
+.feature-card-title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.feature-card-title::before {
+  content: '';
+  display: inline-block;
+  width: 8px; height: 8px;
+  background: var(--red);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ─── CHECKLIST ─── */
+.checklist { list-style: none; padding: 0; }
+.checklist li {
+  padding: 0.3rem 0 0.3rem 1.75rem;
+  position: relative;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--gray-light);
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist li::before {
+  content: '☐';
+  position: absolute; left: 0;
+  color: var(--red);
+  font-size: 1rem;
+}
+.checklist li.done::before { content: '☑'; color: #2e7d32; }
+
+/* ─── PHASE BLOCK ─── */
+.phase-block {
+  border: 1px solid var(--gray-light);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 1.25rem 0;
+}
+.phase-header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.phase-num {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--red);
+  flex-shrink: 0;
+}
+.phase-title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.phase-body { padding: 1rem 1.25rem; }
+
+/* ─── STATUS PILLS ─── */
+.status-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+.status-pill {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  border: 1px solid;
+  letter-spacing: 0.5px;
+}
+.arrow { color: var(--gray-mid); font-size: 1rem; }
+
+/* ─── PERSONA CARD ─── */
+.persona-card {
+  background: white;
+  border: 1px solid var(--gray-light);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 1.25rem;
+}
+.persona-avatar {
+  width: 72px; height: 72px;
+  background: var(--cream);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  border: 2px solid var(--gray-light);
+}
+.persona-name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+.persona-role {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--red);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.persona-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+.persona-tag {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  background: var(--cream);
+  border: 1px solid var(--gray-light);
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+  color: var(--gray-dark);
+}
+
+/* ─── SQL BLOCK ─── */
+.sql-block {
+  background: #1a1a2e;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+.sql-label {
+  background: #16213e;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  color: #7ec8e3;
+  padding: 0.4rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  text-transform: uppercase;
+}
+.sql-block pre {
+  background: transparent;
+  margin: 0;
+  border-radius: 0;
+  padding: 1rem 1.25rem;
+  color: #abb2bf;
+}
+.sql-block .kw { color: #c678dd; }
+.sql-block .tb { color: #e5c07b; }
+.sql-block .col { color: #61afef; }
+.sql-block .tp { color: #98c379; }
+.sql-block .cm { color: #5c6370; font-style: italic; }
+
+/* ─── API ENDPOINT ─── */
+.endpoint {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--gray-light);
+  font-size: 0.83rem;
+}
+.method {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.method-get { background: #e8f5e9; color: #2e7d32; }
+.method-post { background: #e3f2fd; color: #1565c0; }
+.method-put { background: #fff8e1; color: #f57f17; }
+.method-patch { background: #f3e5f5; color: #6a1b9a; }
+.method-delete { background: #fce4ec; color: #c62828; }
+.endpoint-path { font-family: var(--mono); font-size: 0.78rem; color: var(--ink); }
+.endpoint-desc { color: var(--gray-dark); font-size: 0.82rem; }
+
+/* ─── TOC PROGRESS ─── */
+.reading-progress {
+  position: fixed;
+  top: 0; left: var(--sidebar-w);
+  right: 0; height: 3px;
+  background: var(--gray-light);
+  z-index: 200;
+}
+.reading-progress-bar {
+  height: 100%;
+  background: var(--red);
+  width: 0%;
+  transition: width 0.1s;
+}
+
+/* ─── PRINT ─── */
+@media print {
+  #sidebar, .reading-progress { display: none; }
+  #main { margin-left: 0; }
+  .content-wrap { padding: 1rem 2rem; max-width: 100%; }
+}
+
+@media (max-width: 900px) {
+  :root { --sidebar-w: 0px; }
+  #sidebar { display: none; }
+  .content-wrap { padding: 2rem 1.5rem 4rem; }
+  .doc-header { padding: 2.5rem 1.5rem; }
+  .doc-header h1 { font-size: 2.2rem; }
+}
+
+/* divider */
+.sec-divider {
+  border: none;
+  border-top: 1px solid var(--gray-light);
+  margin: 2.5rem 0;
+}
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+@media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+.highlight-box {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 1.25rem 1.5rem;
+  border-radius: 4px;
+  margin: 1.25rem 0;
+}
+.highlight-box h4 { color: var(--red); margin-top: 0; }
+.highlight-box p { color: rgba(250,248,244,0.8); margin: 0; font-size: 0.9rem; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.75rem; margin: 1rem 0; }
+@media (max-width: 700px) { .kpi-grid { grid-template-columns: repeat(2,1fr); } }
+.kpi-item {
+  background: white;
+  border: 1px solid var(--gray-light);
+  border-radius: 4px;
+  padding: 0.9rem;
+  text-align: center;
+}
+.kpi-item .kpi-val {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--red);
+  display: block;
+}
+.kpi-item .kpi-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--gray-mid);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+
+<!-- READING PROGRESS -->
+<div class="reading-progress"><div class="reading-progress-bar" id="progressBar"></div></div>
+
+<!-- ═══════════════════════════════ SIDEBAR ═══════════════════════════════ -->
+<aside id="sidebar">
+  <div class="sidebar-brand">
+    <div class="logo-mark">TitikFakta</div>
+    <div class="doc-label">Product Requirements Doc</div>
+  </div>
+
+  <div class="nav-section-title">Overview</div>
+  <nav>
+    <a href="#s1">1. Ringkasan Produk</a>
+    <a href="#s2">2. Latar Belakang</a>
+    <a href="#s3">3. Ruang Lingkup</a>
+    <a href="#s4">4. Benchmark</a>
+    <a href="#s5">5. Persona Pengguna</a>
+  </nav>
+
+  <div class="nav-section-title">Arsitektur</div>
+  <nav>
+    <a href="#s6">6. User Journey</a>
+    <a href="#s7">7. Sitemap & IA</a>
+    <a href="#s12">12. Entitas Data</a>
+    <a href="#s13">13. Database Schema</a>
+    <a href="#s14">14. API Endpoints</a>
+  </nav>
+
+  <div class="nav-section-title">Fitur</div>
+  <nav>
+    <a href="#s8">8. Fitur Portal Publik</a>
+    <a href="#s9">9. Fitur CMS/Admin</a>
+    <a href="#s10">10. Workflow Redaksi</a>
+    <a href="#s11">11. Role & Akses</a>
+  </nav>
+
+  <div class="nav-section-title">Kebutuhan</div>
+  <nav>
+    <a href="#s15">15. Non-Fungsional</a>
+    <a href="#s16">16. SEO</a>
+    <a href="#s17">17. Monetisasi</a>
+    <a href="#s18">18. Analytics</a>
+    <a href="#s19">19. Keamanan</a>
+    <a href="#s20">20. UX/UI</a>
+  </nav>
+
+  <div class="nav-section-title">Halaman Detail</div>
+  <nav>
+    <a href="#s21">21. Spesifikasi Halaman</a>
+    <a href="#s22">22. Prioritas Fitur</a>
+    <a href="#s23">23. MVP Definition</a>
+  </nav>
+
+  <div class="nav-section-title">Implementasi</div>
+  <nav>
+    <a href="#s24">24. Risiko Produk</a>
+    <a href="#s25">25. Asumsi</a>
+    <a href="#s26">26. Tech Stack</a>
+    <a href="#s27">27. Arsitektur Sistem</a>
+    <a href="#s28">28. Backlog</a>
+    <a href="#s29">29. Timeline</a>
+    <a href="#s30">30. Acceptance Criteria</a>
+    <a href="#s31">31. Open Questions</a>
+    <a href="#s32">32. Penutup</a>
+  </nav>
+
+  <div class="nav-section-title">Lampiran</div>
+  <nav>
+    <a href="#app-a">A. Checklist Fitur</a>
+    <a href="#app-b">B. Urutan DB</a>
+    <a href="#app-c">C. Urutan Frontend</a>
+    <a href="#app-d">D. Urutan CMS</a>
+    <a href="#app-e">E. Urutan API</a>
+    <a href="#app-f">F. Seed Data</a>
+    <a href="#app-g">G. Struktur Folder</a>
+    <a href="#app-h">H. Naming Convention</a>
+    <a href="#app-i">I. Editorial Guideline</a>
+    <a href="#app-j">J. QA Test Scenario</a>
+  </nav>
+</aside>
+
+<!-- ═══════════════════════════════ MAIN ═══════════════════════════════ -->
+<main id="main">
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="stamp">PRD v1.0 — Confidential</div>
+  <h1><span>Titik</span>Fakta<br>Portal Berita &amp; CMS</h1>
+  <p class="subtitle">Product Requirements Document — Versi Lengkap, Siap Implementasi</p>
+  <div class="doc-meta">
+    <div class="doc-meta-item">
+      <span class="label">Produk</span>
+      <span class="value">TitikFakta</span>
+    </div>
+    <div class="doc-meta-item">
+      <span class="label">Tipe</span>
+      <span class="value">Portal Berita + CMS</span>
+    </div>
+    <div class="doc-meta-item">
+      <span class="label">Versi Dokumen</span>
+      <span class="value">1.0 — Draft Final</span>
+    </div>
+    <div class="doc-meta-item">
+      <span class="label">Target Rilis MVP</span>
+      <span class="value">Q3 2025</span>
+    </div>
+    <div class="doc-meta-item">
+      <span class="label">Bahasa</span>
+      <span class="value">Indonesia</span>
+    </div>
+    <div class="doc-meta-item">
+      <span class="label">Status</span>
+      <span class="value">Ready for Review</span>
+    </div>
+  </div>
+</div>
+
+<div class="content-wrap">
+
+<!-- ═══ SECTION 1 ═══ -->
+<section id="s1">
+<h2 class="section-title"><span class="sec-num">01</span>Ringkasan Produk</h2>
+
+<h3>Nama & Deskripsi</h3>
+<p><strong>TitikFakta</strong> adalah portal berita digital berbahasa Indonesia yang menyajikan informasi aktual, cepat, kredibel, dan terstruktur kepada pembaca. Platform ini dilengkapi dengan sistem manajemen konten (CMS) internal yang memungkinkan tim redaksi mengelola seluruh alur produksi berita — mulai dari penulisan, pengeditan, persetujuan, hingga publikasi — secara efisien dan terstandarisasi.</p>
+
+<h3>Visi Produk</h3>
+<div class="callout">
+  <div class="callout-title">Visi</div>
+  <p>Menjadi portal berita digital terpercaya di Indonesia yang menggabungkan kecepatan, kedalaman, dan integritas jurnalisme dalam satu platform yang modern, mudah diakses, dan siap bersaing di era informasi digital.</p>
+</div>
+
+<h3>Misi Produk</h3>
+<ul>
+  <li>Menyajikan berita faktual, akurat, dan tepat waktu kepada jutaan pembaca Indonesia</li>
+  <li>Membangun ekosistem redaksi digital yang efisien, terstandar, dan terkelola dengan baik</li>
+  <li>Memberikan pengalaman membaca yang nyaman di semua perangkat (mobile-first)</li>
+  <li>Mendukung pertumbuhan organik melalui SEO berkualitas tinggi</li>
+  <li>Membangun platform yang skalabel dan siap memonetisasi trafik secara berkelanjutan</li>
+</ul>
+
+<h3>Problem Statement</h3>
+<div class="two-col">
+  <div class="callout warning">
+    <div class="callout-title">Masalah Pembaca</div>
+    <p>Pembaca kesulitan menemukan berita yang relevan, terverifikasi, dan mudah dibaca. Banyak portal berita dipenuhi iklan berlebihan, loading lambat, dan navigasi membingungkan, terutama di mobile.</p>
+  </div>
+  <div class="callout warning">
+    <div class="callout-title">Masalah Redaksi</div>
+    <p>Tim redaksi kecil–menengah sering menggunakan tools yang tidak terintegrasi, workflow tidak terstandar, dan tidak ada sistem review/approval yang jelas, sehingga kualitas konten tidak konsisten.</p>
+  </div>
+</div>
+
+<h3>Solusi yang Ditawarkan</h3>
+<ul>
+  <li><strong>Portal publik modern:</strong> Interface bersih, cepat, mobile-first, dengan navigasi intuitif berbasis kategori, tag, dan pencarian</li>
+  <li><strong>CMS terintegrasi:</strong> Sistem editorial dengan role-based workflow, rich text editor, scheduling, dan manajemen media</li>
+  <li><strong>SEO-native:</strong> URL struktural, meta tag, schema markup, sitemap otomatis dari hari pertama</li>
+  <li><strong>Monetisasi siap:</strong> Siap untuk integrasi monetisasi di masa depan tanpa mengganggu UX</li>
+</ul>
+
+<h3>Unique Value Proposition</h3>
+<div class="highlight-box">
+  <h4>UVP TitikFakta</h4>
+  <p>Portal berita yang dirancang dari nol untuk era mobile — cepat, bersih, SEO-first — dengan CMS editorial terintegrasi yang memungkinkan tim kecil bekerja seperti redaksi media besar.</p>
+</div>
+
+<h3>Sasaran Bisnis</h3>
+<ul>
+  <li>Mencapai 100.000 pageview unik/bulan dalam 6 bulan pertama</li>
+  <li>Mengindeks minimal 500 artikel di Google News dalam 3 bulan</li>
+
+  <li>Onboarding 5–10 jurnalis aktif dalam 2 bulan pertama</li>
+</ul>
+
+<h3>KPI Utama</h3>
+<div class="kpi-grid">
+  <div class="kpi-item"><span class="kpi-val">≥100K</span><span class="kpi-label">Pageview/bulan (M6)</span></div>
+  <div class="kpi-item"><span class="kpi-val">&lt;2.5s</span><span class="kpi-label">LCP Target</span></div>
+  <div class="kpi-item"><span class="kpi-val">90+</span><span class="kpi-label">Lighthouse Score</span></div>
+  <div class="kpi-item"><span class="kpi-val">&lt;40%</span><span class="kpi-label">Bounce Rate</span></div>
+  <div class="kpi-item"><span class="kpi-val">≥3 mnt</span><span class="kpi-label">Avg. Session Duration</span></div>
+  <div class="kpi-item"><span class="kpi-val">≥10/hari</span><span class="kpi-label">Artikel Terpublish</span></div>
+</div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 2 ═══ -->
+<section id="s2">
+<h2 class="section-title"><span class="sec-num">02</span>Latar Belakang & Justifikasi</h2>
+
+<h3>Masalah yang Ingin Diselesaikan</h3>
+<p>Indonesia adalah salah satu pasar berita digital terbesar di Asia Tenggara. Namun banyak portal berita yang sudah ada mengalami masalah teknis (loading lambat, tidak mobile-friendly), masalah kualitas (clickbait, hoaks), dan masalah operasional (workflow redaksi tidak terstandar). TitikFakta hadir untuk mengisi celah tersebut dengan pendekatan teknis dan editorial yang lebih baik.</p>
+
+<h3>Peluang Pasar</h3>
+<ul>
+  <li>Penetrasi internet Indonesia terus tumbuh, terutama pengguna mobile</li>
+  <li>Konsumsi berita digital meningkat signifikan pasca pandemi</li>
+  <li>Iklan digital terus bergeser dari TV/cetak ke digital, membuka peluang monetisasi</li>
+  <li>Google News dan Google Discover menjadi sumber trafik besar yang bisa dioptimalkan</li>
+  <li>Niche media (teknologi, kesehatan, ekonomi, lokal) masih kurang terlayani dengan baik</li>
+</ul>
+
+<h3>Kenapa Redaksi Membutuhkan CMS Kuat</h3>
+<ul>
+  <li>Memastikan standar konten (tidak ada artikel yang publish tanpa review)</li>
+  <li>Mempercepat siklus produksi berita tanpa mengorbankan akurasi</li>
+  <li>Mendukung kolaborasi tim terdistribusi (remote editorial)</li>
+  <li>Menyediakan audit trail untuk akuntabilitas konten</li>
+  <li>Memudahkan SEO editor mengoptimalkan setiap artikel sebelum publish</li>
+</ul>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 3 ═══ -->
+<section id="s3">
+<h2 class="section-title"><span class="sec-num">03</span>Ruang Lingkup Produk</h2>
+
+<h3>In-Scope: MVP</h3>
+<div class="callout info">
+  <div class="callout-title">MVP (Minimum Viable Product)</div>
+  <p>Fitur inti yang harus ada sebelum produk bisa diluncurkan ke publik.</p>
+</div>
+<ul>
+  <li>Homepage dengan berita terbaru, headline, dan kategori</li>
+  <li>Halaman artikel dengan meta SEO, share, related posts</li>
+  <li>Halaman kategori &amp; tag</li>
+  <li>Search dasar</li>
+  <li>CMS: login, CRUD artikel (draft→publish), kategori, tag, media upload</li>
+  <li>Role: Super Admin, Admin, Editor, Author</li>
+  <li>Workflow redaksi: Draft → In Review → Approved → Published</li>
+  <li>SEO: meta title, meta desc, slug, OG tag, sitemap.xml, robots.txt</li>
+  <li>Responsive mobile-first</li>
+  <li>Halaman statis: tentang, kontak, kebijakan privasi</li>
+</ul>
+
+<h3>In-Scope: V1</h3>
+<ul>
+  <li>Scheduling publish</li>
+  <li>Trending topic (manual pin)</li>
+  <li>Terpopuler (berdasarkan view count)</li>
+  <li>Photo gallery &amp; video embed</li>
+  <li>Breaking news banner</li>
+  <li>Author page</li>
+  <li>Indeks berita</li>
+  <li>Banner ads placeholder (manual dari CMS)</li>
+  <li>Revision history artikel</li>
+  <li>Activity log</li>
+  <li>Analytics dasar (view counter)</li>
+  <li>SEO Editor role</li>
+  <li>Infinite scroll / pagination</li>
+</ul>
+
+<h3>Out-of-Scope / Fase Berikutnya</h3>
+<ul>
+  <li>Sistem komentar pengguna</li>
+  <li>Newsletter/email subscription</li>
+  <li>Bookmark/simpan artikel (akun pembaca)</li>
+  <li>Multi-language</li>
+  <li>Integrasi Google AdSense / ad network otomatis</li>
+  <li>Live blog</li>
+  <li>Push notification</li>
+  <li>Aplikasi mobile native</li>
+  <li>Podcast / audio artikel</li>
+  <li>Subscription premium</li>
+  <li>Multi-tenant / white-label</li>
+</ul>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 4 ═══ -->
+<section id="s4">
+<h2 class="section-title"><span class="sec-num">04</span>Benchmark & Inspirasi Produk</h2>
+
+<p>Analisis dilakukan terhadap pola umum portal berita besar Indonesia (termasuk Sindonews sebagai referensi utama) untuk mengidentifikasi fitur dan struktur yang efektif, lalu diadaptasi secara original untuk TitikFakta.</p>
+
+<h3>Homepage</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Elemen</th><th>Pola Umum Media Besar</th><th>Adopsi TitikFakta</th></tr></thead>
+<tbody>
+<tr><td>Hero/Headline</td><td>1 berita utama besar + 4–5 sekunder</td><td>1 hero full-width + 4 grid headline</td></tr>
+<tr><td>Breaking News</td><td>Ticker / bar merah di atas</td><td>Bar merah sticky di bawah header</td></tr>
+<tr><td>Kategori cepat</td><td>Tab atau grid shortcut kategori</td><td>Horizontal scroll chips kategori</td></tr>
+<tr><td>Berita Terbaru</td><td>List artikel dengan timestamp</td><td>Card list dengan estimasi baca</td></tr>
+<tr><td>Terpopuler</td><td>Sidebar numbered list</td><td>Sidebar sticky + tab 24h/7d/bulan</td></tr>
+<tr><td>Trending</td><td>Tag cloud atau list</td><td>Trending chips horizontal</td></tr>
+</tbody>
+</table></div>
+
+<h3>Halaman Artikel</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Elemen</th><th>Pola Umum</th><th>TitikFakta</th></tr></thead>
+<tbody>
+<tr><td>Judul</td><td>H1 besar, bold</td><td>H1 display font, ukuran besar</td></tr>
+<tr><td>Meta info</td><td>Author, tanggal, kategori</td><td>Author + foto + tanggal + updated + kategori + estimasi baca</td></tr>
+<tr><td>Body konten</td><td>Single page / multi page</td><td>Single page default, multi page opsional</td></tr>
+<tr><td>Related posts</td><td>Grid 4–6 artikel di bawah konten</td><td>Grid 3 kolom + 1 sidebar list</td></tr>
+<tr><td>Share</td><td>Floating share bar</td><td>Sticky share bar kiri + bottom mobile</td></tr>
+<tr><td>Ads</td><td>Di antara paragraf, sidebar</td><td>After paragraph 3, after paragraph 6, sidebar sticky</td></tr>
+</tbody>
+</table></div>
+
+<h3>CMS/Editorial Workflow</h3>
+<p>Media besar menggunakan workflow multi-tahap dengan status artikel yang jelas. TitikFakta mengadopsi pola ini dengan status: <strong>Draft → In Review → Needs Revision → Approved → Scheduled → Published → Unpublished → Archived</strong>.</p>
+
+<h3>SEO Structure</h3>
+<p>Portal berita besar mengoptimalkan URL berbasis slug, menggunakan schema markup <code>NewsArticle</code>, memiliki sitemap terpisah untuk artikel dan kategori, dan menerapkan canonical tag untuk menghindari duplikasi konten. TitikFakta mengadopsi semua pola ini sejak hari pertama.</p>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 5 ═══ -->
+<section id="s5">
+<h2 class="section-title"><span class="sec-num">05</span>Persona Pengguna</h2>
+
+<div class="persona-card">
+  <div class="persona-avatar">📱</div>
+  <div>
+    <div class="persona-role">Pembaca Umum — Mobile</div>
+    <div class="persona-name">Rini Kusuma, 28 tahun</div>
+    <p style="font-size:0.85rem;margin:0.5rem 0 0">Karyawan swasta di Surabaya. Mengikuti berita di sela-sela kerja via smartphone. Tidak mau registrasi akun hanya untuk baca berita. Frustrasi dengan iklan pop-up dan loading lambat.</p>
+    <div class="persona-tags">
+      <span class="persona-tag">Mobile</span><span class="persona-tag">Berita Cepat</span><span class="persona-tag">No Akun</span><span class="persona-tag">3–5 mnt/sesi</span>
+    </div>
+    <p style="font-size:0.82rem;margin:0.5rem 0 0"><strong>Kebutuhan:</strong> Berita terbaru, bisa langsung baca tanpa hambatan, share ke WhatsApp mudah.</p>
+    <p style="font-size:0.82rem;margin:0.25rem 0 0"><strong>Pain Point:</strong> Loading lambat, iklan menutupi konten, artikel tidak selesai di satu halaman.</p>
+  </div>
+</div>
+
+<div class="persona-card">
+  <div class="persona-avatar">💻</div>
+  <div>
+    <div class="persona-role">Pembaca Mendalam — Desktop</div>
+    <div class="persona-name">Budi Santoso, 42 tahun</div>
+    <p style="font-size:0.85rem;margin:0.5rem 0 0">Manajer perusahaan manufaktur, membaca berita ekonomi dan politik setiap pagi dari laptop. Membutuhkan konten yang kredibel, lengkap, dan mudah di-scan.</p>
+    <div class="persona-tags">
+      <span class="persona-tag">Desktop</span><span class="persona-tag">Berita Ekonomi</span><span class="persona-tag">10–20 mnt/sesi</span>
+    </div>
+    <p style="font-size:0.82rem;margin:0.5rem 0 0"><strong>Kebutuhan:</strong> Kategori berita jelas, konten mendalam, arsip mudah dicari.</p>
+    <p style="font-size:0.82rem;margin:0.25rem 0 0"><strong>Pain Point:</strong> Sulit menemukan berita lama, konten clickbait, tidak ada filter topik.</p>
+  </div>
+</div>
+
+<div class="persona-card">
+  <div class="persona-avatar">🔍</div>
+  <div>
+    <div class="persona-role">Pembaca dari Google</div>
+    <div class="persona-name">Sari Dewi, 22 tahun</div>
+    <p style="font-size:0.85rem;margin:0.5rem 0 0">Mahasiswa yang mencari informasi spesifik via Google. Tidak loyal ke satu portal, tapi akan kembali jika artikel berkualitas dan relevan.</p>
+    <div class="persona-tags">
+      <span class="persona-tag">Search Engine</span><span class="persona-tag">Mobile</span><span class="persona-tag">Sekali baca</span>
+    </div>
+    <p style="font-size:0.82rem;margin:0.5rem 0 0"><strong>Kebutuhan:</strong> Artikel menjawab pertanyaan secara lengkap, terpercaya, tidak ada paywall.</p>
+    <p style="font-size:0.82rem;margin:0.25rem 0 0"><strong>Pain Point:</strong> Artikel yang di-Google ternyata tidak relevan, konten terpotong iklan.</p>
+  </div>
+</div>
+
+<div class="persona-card">
+  <div class="persona-avatar">✍️</div>
+  <div>
+    <div class="persona-role">Jurnalis/Author Internal</div>
+    <div class="persona-name">Fajar Nugraha, 26 tahun</div>
+    <p style="font-size:0.85rem;margin:0.5rem 0 0">Reporter lapangan yang menulis 3–5 artikel/hari. Butuh editor yang mudah digunakan, bisa upload foto cepat, dan tahu status artikelnya disetujui atau tidak.</p>
+    <div class="persona-tags">
+      <span class="persona-tag">CMS User</span><span class="persona-tag">Mobile & Desktop</span><span class="persona-tag">5 artikel/hari</span>
+    </div>
+    <p style="font-size:0.82rem;margin:0.5rem 0 0"><strong>Kebutuhan:</strong> Editor cepat, upload gambar mudah, notifikasi status artikel, bisa draft dari HP.</p>
+    <p style="font-size:0.82rem;margin:0.25rem 0 0"><strong>Pain Point:</strong> Editor lambat, tidak bisa lihat preview, tidak tahu artikel sudah disetujui atau belum.</p>
+  </div>
+</div>
+
+<div class="persona-card">
+  <div class="persona-avatar">📋</div>
+  <div>
+    <div class="persona-role">Editor Senior</div>
+    <div class="persona-name">Maya Rahayu, 35 tahun</div>
+    <p style="font-size:0.85rem;margin:0.5rem 0 0">Editor yang mengelola 5–10 jurnalis. Perlu melihat semua artikel dalam antrian review, memberi catatan revisi, dan mengatur artikel mana yang jadi headline hari ini.</p>
+    <div class="persona-tags">
+      <span class="persona-tag">CMS Power User</span><span class="persona-tag">Desktop</span><span class="persona-tag">Review 10+ artikel/hari</span>
+    </div>
+    <p style="font-size:0.82rem;margin:0.5rem 0 0"><strong>Kebutuhan:</strong> Dashboard review terpusat, bisa assign revisi ke author, kelola featured & trending.</p>
+    <p style="font-size:0.82rem;margin:0.25rem 0 0"><strong>Pain Point:</strong> Tidak ada status artikel yang jelas, tidak bisa lihat semua artikel dalam satu tampilan.</p>
+  </div>
+</div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 6 ═══ -->
+<section id="s6">
+<h2 class="section-title"><span class="sec-num">06</span>User Journey</h2>
+
+<h3>Journey 1: Pembaca Membuka Homepage → Membaca Artikel</h3>
+<ol>
+  <li>Pengguna membuka titikfakta.com di mobile</li>
+  <li>Melihat hero headline + breaking news bar</li>
+  <li>Scroll ke bawah: melihat berita terbaru, kategori pilihan, trending</li>
+  <li>Klik artikel yang menarik</li>
+  <li>Halaman artikel terbuka: judul, foto, body konten</li>
+  <li>Baca artikel, melihat related posts di bawah</li>
+  <li>Klik related post → baca artikel kedua</li>
+  <li>Bagikan artikel ke WhatsApp</li>
+</ol>
+
+<h3>Journey 2: Pembaca dari Google</h3>
+<ol>
+  <li>Pengguna ketik kueri di Google</li>
+  <li>Melihat artikel TitikFakta di hasil pencarian (dengan rich snippet)</li>
+  <li>Klik → langsung ke halaman artikel</li>
+  <li>Baca artikel, melihat breadcrumb navigasi</li>
+  <li>Klik kategori di breadcrumb → halaman kategori</li>
+  <li>Menemukan artikel lain yang relevan</li>
+</ol>
+
+<h3>Journey 3: Author Membuat Artikel</h3>
+<ol>
+  <li>Login ke CMS</li>
+  <li>Klik "Tulis Artikel Baru"</li>
+  <li>Isi judul, body (rich text editor), pilih kategori, upload cover image</li>
+  <li>Tambah tag, isi SEO fields (meta title, meta desc)</li>
+  <li>Klik "Simpan Draft" → status: <em>Draft</em></li>
+  <li>Klik "Kirim Review" → status: <em>In Review</em></li>
+  <li>Editor mendapat notifikasi</li>
+</ol>
+
+<h3>Journey 4: Editor Review → Publish</h3>
+<ol>
+  <li>Editor login → lihat daftar artikel <em>In Review</em></li>
+  <li>Klik artikel → baca, cek SEO fields</li>
+  <li>Jika perlu revisi: klik "Minta Revisi" + tulis catatan → status: <em>Needs Revision</em></li>
+  <li>Author menerima notifikasi, lakukan revisi, kirim ulang</li>
+  <li>Editor approve → status: <em>Approved</em></li>
+  <li>Editor atau Admin set jadwal atau langsung publish → status: <em>Published</em></li>
+  <li>Artikel tampil di homepage, kategori, tag, search</li>
+</ol>
+
+<h3>Journey 5: Admin Mengelola Konten</h3>
+<ol>
+  <li>Login sebagai Admin</li>
+  <li>Dashboard: ringkasan artikel hari ini, artikel pending review, statistik</li>
+  <li>Manage kategori: tambah/edit/hapus kategori dan subkategori</li>
+  <li>Manage banner: upload gambar banner, set posisi dan tanggal aktif</li>
+  <li>Set featured/headline: pilih artikel untuk hero homepage</li>
+  <li>Set trending topic manual</li>
+</ol>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 7 ═══ -->
+<section id="s7">
+<h2 class="section-title"><span class="sec-num">07</span>Sitemap & Arsitektur Informasi</h2>
+
+<h3>Website Publik</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Halaman</th><th>URL Pattern</th><th>Fungsi</th></tr></thead>
+<tbody>
+<tr><td>Homepage</td><td><code>/</code></td><td>Pintu masuk utama, agregasi berita</td></tr>
+<tr><td>Kategori</td><td><code>/kategori/{slug}</code></td><td>Daftar berita per kanal</td></tr>
+<tr><td>Subkategori</td><td><code>/kategori/{slug}/{sub-slug}</code></td><td>Daftar berita sub-kanal</td></tr>
+<tr><td>Artikel</td><td><code>/{kategori-slug}/{artikel-slug}</code></td><td>Halaman baca berita</td></tr>
+<tr><td>Tag</td><td><code>/tag/{tag-slug}</code></td><td>Agregasi berita per tag</td></tr>
+<tr><td>Search</td><td><code>/search?q={query}</code></td><td>Hasil pencarian</td></tr>
+<tr><td>Indeks</td><td><code>/indeks</code></td><td>Semua berita berurutan</td></tr>
+<tr><td>Berita Terbaru</td><td><code>/terbaru</code></td><td>Chronological feed</td></tr>
+<tr><td>Berita Populer</td><td><code>/populer</code></td><td>Diurutkan view count</td></tr>
+<tr><td>Trending</td><td><code>/trending</code></td><td>Topik sedang ramai</td></tr>
+<tr><td>Foto</td><td><code>/foto</code></td><td>Galeri foto</td></tr>
+<tr><td>Video</td><td><code>/video</code></td><td>Artikel video</td></tr>
+<tr><td>Author</td><td><code>/penulis/{slug}</code></td><td>Profil & artikel penulis</td></tr>
+<tr><td>Tentang Kami</td><td><code>/tentang</code></td><td>Info redaksi</td></tr>
+<tr><td>Kontak</td><td><code>/kontak</code></td><td>Formulir kontak</td></tr>
+<tr><td>Kebijakan Privasi</td><td><code>/kebijakan-privasi</code></td><td>Legal</td></tr>
+<tr><td>Syarat & Ketentuan</td><td><code>/syarat-ketentuan</code></td><td>Legal</td></tr>
+<tr><td>Disclaimer</td><td><code>/disclaimer</code></td><td>Legal</td></tr>
+<tr><td>404</td><td>—</td><td>Halaman tidak ditemukan</td></tr>
+</tbody>
+</table></div>
+
+<h3>CMS/Admin Panel</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Modul</th><th>URL Pattern</th><th>Akses Role</th></tr></thead>
+<tbody>
+<tr><td>Login</td><td><code>/admin/login</code></td><td>Semua</td></tr>
+<tr><td>Dashboard</td><td><code>/admin</code></td><td>Semua</td></tr>
+<tr><td>List Artikel</td><td><code>/admin/artikel</code></td><td>Semua</td></tr>
+<tr><td>Buat Artikel</td><td><code>/admin/artikel/baru</code></td><td>Author+</td></tr>
+<tr><td>Edit Artikel</td><td><code>/admin/artikel/{id}/edit</code></td><td>Author+ (own), Editor+</td></tr>
+<tr><td>Preview Artikel</td><td><code>/admin/artikel/{id}/preview</code></td><td>Semua</td></tr>
+<tr><td>Antrian Review</td><td><code>/admin/review</code></td><td>Editor+</td></tr>
+<tr><td>Kategori</td><td><code>/admin/kategori</code></td><td>Admin+</td></tr>
+<tr><td>Tag</td><td><code>/admin/tag</code></td><td>Editor+</td></tr>
+<tr><td>Media Library</td><td><code>/admin/media</code></td><td>Semua</td></tr>
+<tr><td>User Management</td><td><code>/admin/users</code></td><td>Admin+</td></tr>
+<tr><td>Banner/Iklan</td><td><code>/admin/banner</code></td><td>Admin+</td></tr>
+<tr><td>Halaman Statis</td><td><code>/admin/halaman</code></td><td>Admin+</td></tr>
+<tr><td>Breaking News</td><td><code>/admin/breaking-news</code></td><td>Editor+</td></tr>
+<tr><td>Featured/Headline</td><td><code>/admin/featured</code></td><td>Editor+</td></tr>
+<tr><td>Trending</td><td><code>/admin/trending</code></td><td>Editor+</td></tr>
+<tr><td>SEO Settings</td><td><code>/admin/seo</code></td><td>SEO Editor+</td></tr>
+<tr><td>Analytics</td><td><code>/admin/analytics</code></td><td>Admin+</td></tr>
+<tr><td>Activity Log</td><td><code>/admin/log</code></td><td>Admin+</td></tr>
+<tr><td>Trash</td><td><code>/admin/trash</code></td><td>Admin+</td></tr>
+<tr><td>Pengaturan Sistem</td><td><code>/admin/settings</code></td><td>Super Admin</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 8 ═══ -->
+<section id="s8">
+<h2 class="section-title"><span class="sec-num">08</span>Fitur Website Publik</h2>
+
+<div class="feature-card">
+  <div class="feature-card-title">Homepage Dinamis</div>
+  <p><strong>Tujuan:</strong> Menyajikan agregasi berita terbaru, terpopuler, dan pilihan editor dalam satu halaman yang informatif dan mudah dinavigasi.</p>
+  <h4>Komponen UI</h4>
+  <ul>
+    <li>Sticky navbar: logo, navigasi kategori, ikon search</li>
+    <li>Breaking news bar (kondisional)</li>
+    <li>Hero section: 1 artikel utama + 4 artikel sekunder</li>
+    <li>Berita terbaru: list/card 10–15 artikel</li>
+    <li>Featured widget (Editor's Choice)</li>
+    <li>Grid berita per kategori pilihan (3–4 kategori)</li>
+    <li>Trending Topics bar</li>
+    <li>Terpopuler sidebar/section</li>
+    <li>Banner placeholder (leaderboard, rectangle)</li>
+    <li>Footer: navigasi, info redaksi, sosmed</li>
+  </ul>
+  <h4>Rules</h4>
+  <ul>
+    <li>Hero article diambil dari field <code>is_featured = true</code> dan terbaru</li>
+    <li>Berita terbaru diambil dari artikel status Published, diurutkan <code>published_at DESC</code></li>
+    <li>Terpopuler dihitung dari <code>view_count</code> dalam 24 jam / 7 hari</li>
+    <li>Breaking news hanya muncul jika ada artikel dengan <code>is_breaking = true</code></li>
+  </ul>
+  <h4>Edge Cases</h4>
+  <ul>
+    <li>Jika belum ada artikel: tampilkan placeholder "Konten segera hadir"</li>
+    <li>Jika gambar cover rusak: fallback ke gambar default brand</li>
+    <li>Breaking news kosong: bar tidak muncul sama sekali</li>
+  </ul>
+  <h4>Acceptance Criteria</h4>
+  <ul>
+    <li>Homepage ter-load dalam &lt; 3 detik di koneksi 4G</li>
+    <li>Semua artikel di homepage memiliki cover image</li>
+    <li>Hero section selalu menampilkan artikel terbaru/pilihan</li>
+    <li>Responsif sempurna di 320px, 768px, 1280px</li>
+  </ul>
+</div>
+
+<div class="feature-card">
+  <div class="feature-card-title">Halaman Artikel</div>
+  <p><strong>Tujuan:</strong> Memberikan pengalaman membaca yang nyaman, informatif, dan mendorong pembaca ke konten lain.</p>
+  <h4>Komponen UI</h4>
+  <ul>
+    <li>Breadcrumb: Beranda &gt; Kategori &gt; Judul Artikel</li>
+    <li>Judul artikel (H1), tanggal publish + tanggal update</li>
+    <li>Author box: foto, nama, link ke halaman author</li>
+    <li>Estimasi waktu baca (hitung otomatis dari jumlah kata)</li>
+    <li>Cover image + caption</li>
+    <li>Body artikel (HTML rich text)</li>
+    <li>Share bar: WhatsApp, Facebook, Twitter/X, Copy Link</li>
+    <li>Tags artikel</li>
+    <li>Related posts (6 artikel)</li>
+    <li>Banner ads (after paragraph 3, after paragraph 6, sidebar)</li>
+    <li>Counter views (opsional tampil publik)</li>
+  </ul>
+  <h4>Rules</h4>
+  <ul>
+    <li>Estimasi waktu baca = ceil(jumlah_kata / 200) menit</li>
+    <li>View count bertambah 1 setiap kunjungan unik (session-based)</li>
+    <li>Related posts diambil dari artikel dengan kategori/tag sama, bukan artikel yang sedang dibaca</li>
+    <li>URL format: <code>/{kategori-slug}/{artikel-slug}</code></li>
+    <li>Canonical URL wajib ada di setiap artikel</li>
+  </ul>
+  <h4>Acceptance Criteria</h4>
+  <ul>
+    <li>Artikel terbuka dengan LCP &lt; 2.5 detik</li>
+    <li>Share button WhatsApp mengandung judul + URL artikel</li>
+    <li>Related posts menampilkan minimal 3 artikel</li>
+    <li>Breadcrumb tampil dan dapat diklik</li>
+    <li>Schema markup NewsArticle valid di Google Rich Results Test</li>
+  </ul>
+</div>
+
+<div class="feature-card">
+  <div class="feature-card-title">Pencarian (Search)</div>
+  <p><strong>Tujuan:</strong> Membantu pembaca menemukan artikel berdasarkan kata kunci.</p>
+  <h4>Komponen UI</h4>
+  <ul>
+    <li>Search bar di navbar (modal overlay atau halaman terpisah)</li>
+    <li>Halaman hasil pencarian dengan filter kategori dan tanggal</li>
+    <li>Result card: thumbnail, judul, kategori, tanggal, snippet</li>
+    <li>Pagination hasil pencarian</li>
+  </ul>
+  <h4>Rules</h4>
+  <ul>
+    <li>Minimum 2 karakter untuk trigger pencarian</li>
+    <li>Pencarian pada field: judul, body (full-text search), tag</li>
+    <li>Default sort: relevansi; opsi sort: terbaru, terpopuler</li>
+    <li>Halaman search ber-noindex jika query kosong</li>
+    <li>URL: <code>/search?q=kata+kunci&kategori=politik&sort=terbaru</code></li>
+  </ul>
+  <h4>Empty State</h4>
+  <p>Tampilkan pesan "Tidak ada hasil untuk '<em>kueri</em>'" + saran berita populer.</p>
+  <h4>Acceptance Criteria</h4>
+  <ul>
+    <li>Hasil pencarian muncul dalam &lt; 1 detik</li>
+    <li>Kata kunci yang dicari ter-highlight di snippet hasil</li>
+    <li>Filter kategori berfungsi dan memperbarui URL</li>
+  </ul>
+</div>
+
+<div class="feature-card">
+  <div class="feature-card-title">Trending Topics</div>
+  <p><strong>Tujuan:</strong> Memandu pembaca ke topik-topik yang sedang banyak dibicarakan.</p>
+  <h4>Deskripsi</h4>
+  <p>Trending topics ditentukan secara manual oleh editor melalui CMS (bukan otomatis berdasarkan algoritma). Tampil sebagai chips horizontal di homepage dan halaman kategori. Klik chip mengarah ke halaman tag atau hasil search.</p>
+  <h4>Rules</h4>
+  <ul>
+    <li>Maksimal 10 trending topic aktif secara bersamaan</li>
+    <li>Editor bisa set urutan prioritas trending topic</li>
+    <li>Setiap trending topic punya tanggal kadaluarsa</li>
+  </ul>
+</div>
+
+<div class="feature-card">
+  <div class="feature-card-title">Banner Ads Placeholder</div>
+  <p><strong>Tujuan:</strong> Menyediakan slot iklan yang terkelola dari CMS tanpa mengganggu UX pembaca.</p>
+  <h4>Slot Banner</h4>
+  <ul>
+    <li><strong>Leaderboard</strong> (728×90px) — atas homepage, atas halaman artikel</li>
+    <li><strong>Rectangle</strong> (300×250px) — sidebar, after paragraph 3 di artikel</li>
+    <li><strong>Billboard</strong> (970×250px) — tengah homepage</li>
+    <li><strong>Mobile Banner</strong> (320×50px) — sticky bottom mobile</li>
+  </ul>
+  <h4>Rules</h4>
+  <ul>
+    <li>Iklan tidak boleh menutupi konten utama</li>
+    <li>Setiap slot diberi label "Iklan" / "Advertisement"</li>
+    <li>Jika slot kosong: tidak tampil (bukan kotak kosong)</li>
+    <li>Konten iklan dikelola dari <code>/admin/banner</code></li>
+  </ul>
+</div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 9 ═══ -->
+<section id="s9">
+<h2 class="section-title"><span class="sec-num">09</span>Fitur CMS / Admin</h2>
+
+<div class="feature-card">
+  <div class="feature-card-title">Authentication & Authorization</div>
+  <h4>Siapa yang Bisa Akses</h4>
+  <p>Semua user yang terdaftar di sistem (Super Admin, Admin, Editor, Author, SEO Editor, Moderator).</p>
+  <h4>Fields Login</h4>
+  <ul>
+    <li>Email (required, format valid)</li>
+    <li>Password (required, min 8 karakter)</li>
+    <li>Remember me (opsional, 30 hari)</li>
+  </ul>
+  <h4>Rules</h4>
+  <ul>
+    <li>Brute force protection: lock 15 menit setelah 5 kali gagal</li>
+    <li>Session token berbasis JWT atau server-side session</li>
+    <li>Semua halaman admin wajib authenticated</li>
+    <li>Redirect ke login jika session expired</li>
+  </ul>
+  <h4>Acceptance Criteria</h4>
+  <ul>
+    <li>Login berhasil dalam &lt; 1 detik</li>
+    <li>Gagal login menampilkan error tanpa reveal info sensitif</li>
+    <li>Logout menghapus semua session/token</li>
+  </ul>
+</div>
+
+<div class="feature-card">
+  <div class="feature-card-title">CRUD Artikel — Rich Text Editor</div>
+  <h4>Fields Artikel</h4>
+  <div class="table-wrap"><table>
+  <thead><tr><th>Field</th><th>Tipe</th><th>Required</th><th>Validasi</th></tr></thead>
+  <tbody>
+  <tr><td>Judul</td><td>Text</td><td>Ya</td><td>Min 10, Max 200 karakter</td></tr>
+  <tr><td>Slug</td><td>Text</td><td>Ya (auto)</td><td>URL-safe, unik</td></tr>
+  <tr><td>Body / Konten</td><td>Rich Text (HTML)</td><td>Ya</td><td>Min 100 karakter</td></tr>
+  <tr><td>Kategori</td><td>Select</td><td>Ya</td><td>Harus pilih minimal 1</td></tr>
+  <tr><td>Subkategori</td><td>Select (dependent)</td><td>Tidak</td><td>Harus sesuai kategori induk</td></tr>
+  <tr><td>Tags</td><td>Multi-select / input</td><td>Tidak</td><td>Max 10 tag, max 50 char per tag</td></tr>
+  <tr><td>Cover Image</td><td>Upload (JPG/PNG/WebP)</td><td>Ya</td><td>Max 5MB, min 800×400px</td></tr>
+  <tr><td>Caption Gambar</td><td>Text</td><td>Tidak</td><td>Max 200 karakter</td></tr>
+  <tr><td>Meta Title</td><td>Text</td><td>Tidak</td><td>Max 65 karakter</td></tr>
+  <tr><td>Meta Description</td><td>Text</td><td>Tidak</td><td>Max 165 karakter</td></tr>
+  <tr><td>Canonical URL</td><td>URL</td><td>Tidak (auto-fill)</td><td>Format URL valid</td></tr>
+  <tr><td>Status</td><td>Enum</td><td>Ya</td><td>Draft / In Review / dll</td></tr>
+  <tr><td>Scheduled At</td><td>DateTime</td><td>Tidak</td><td>Harus di masa depan</td></tr>
+  <tr><td>Is Breaking</td><td>Boolean</td><td>Tidak</td><td>Default false</td></tr>
+  <tr><td>Is Featured</td><td>Boolean</td><td>Tidak</td><td>Default false</td></tr>
+  </tbody>
+  </table></div>
+
+  <h4>Workflow Status Artikel</h4>
+  <div class="status-flow">
+    <span class="status-pill" style="border-color:#9c9488;color:#9c9488">Draft</span>
+    <span class="arrow">→</span>
+    <span class="status-pill" style="border-color:#1565c0;color:#1565c0">In Review</span>
+    <span class="arrow">→</span>
+    <span class="status-pill" style="border-color:#f57f17;color:#f57f17">Needs Revision</span>
+    <span class="arrow">→</span>
+    <span class="status-pill" style="border-color:#6a1b9a;color:#6a1b9a">Approved</span>
+    <span class="arrow">→</span>
+    <span class="status-pill" style="border-color:#2e7d32;color:#2e7d32">Published</span>
+  </div>
+  <div class="status-flow">
+    <span class="status-pill" style="border-color:#6a1b9a;color:#6a1b9a">Approved</span>
+    <span class="arrow">→</span>
+    <span class="status-pill" style="border-color:#0277bd;color:#0277bd">Scheduled</span>
+    <span class="arrow">→</span>
+    <span class="status-pill" style="border-color:#2e7d32;color:#2e7d32">Published</span>
+    <span class="arrow">→</span>
+    <span class="status-pill" style="border-color:#c62828;color:#c62828">Unpublished</span>
+    <span class="arrow">→</span>
+    <span class="status-pill" style="border-color:#4a4540;color:#4a4540">Archived</span>
+  </div>
+</div>
+
+<div class="feature-card">
+  <div class="feature-card-title">Media Library</div>
+  <p><strong>Tujuan:</strong> Manajemen aset media (gambar, video thumbnail) yang terpusat.</p>
+  <ul>
+    <li>Upload file: drag & drop atau klik pilih file</li>
+    <li>Format diterima: JPG, PNG, WebP, GIF (animasi), MP4 (thumbnail)</li>
+    <li>Batasan: max 5MB per file, max 50 file sekaligus</li>
+    <li>Auto-resize: generate 3 ukuran (thumbnail, medium, large)</li>
+    <li>Setiap file: nama, alt text (wajib), caption, ukuran, tanggal upload</li>
+    <li>Pencarian media berdasarkan nama dan alt text</li>
+    <li>Delete file hanya jika tidak digunakan di artikel manapun</li>
+  </ul>
+</div>
+
+<div class="feature-card">
+  <div class="feature-card-title">Manage Banner / Iklan</div>
+  <ul>
+    <li>CRUD banner: nama, gambar, URL target, posisi slot, tanggal aktif–nonaktif</li>
+    <li>Preview tampilan banner di simulator</li>
+    <li>Aktif/nonaktifkan banner tanpa hapus</li>
+    <li>Laporan klik dasar (opsional)</li>
+  </ul>
+</div>
+
+<div class="feature-card">
+  <div class="feature-card-title">Revision History</div>
+  <p>Setiap save artikel menyimpan snapshot versi. Editor bisa membandingkan versi lama vs baru dan restore ke versi sebelumnya. Revision disimpan maksimal 20 versi terakhir per artikel.</p>
+</div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 10 ═══ -->
+<section id="s10">
+<h2 class="section-title"><span class="sec-num">10</span>Workflow Redaksi</h2>
+
+<h3>Alur Standar</h3>
+<div class="phase-block">
+  <div class="phase-header"><span class="phase-num">STEP 1</span><span class="phase-title">Author Menulis Draft</span></div>
+  <div class="phase-body">Author login → buat artikel baru → isi semua field → simpan sebagai Draft → kirim ke review (ubah status ke <em>In Review</em>).</div>
+</div>
+<div class="phase-block">
+  <div class="phase-header"><span class="phase-num">STEP 2</span><span class="phase-title">Editor Review</span></div>
+  <div class="phase-body">Editor menerima notifikasi → buka artikel → cek konten, SEO, gambar → pilih: <strong>Approve</strong> (lanjut ke Approved) atau <strong>Minta Revisi</strong> (tulis catatan → Needs Revision).</div>
+</div>
+<div class="phase-block">
+  <div class="phase-header"><span class="phase-num">STEP 3</span><span class="phase-title">Revisi & Resubmit</span></div>
+  <div class="phase-body">Author menerima notifikasi catatan revisi → edit artikel → kirim ulang → Editor review kembali.</div>
+</div>
+<div class="phase-block">
+  <div class="phase-header"><span class="phase-num">STEP 4</span><span class="phase-title">Publish / Schedule</span></div>
+  <div class="phase-body">Artikel Approved bisa: langsung publish (status → Published) atau set jadwal (status → Scheduled → otomatis Published pada waktu ditentukan).</div>
+</div>
+<div class="phase-block">
+  <div class="phase-header"><span class="phase-num">STEP 5</span><span class="phase-title">Post-Publish Management</span></div>
+  <div class="phase-body">Artikel Published bisa: di-unpublish (Published → Unpublished), diarsipkan (→ Archived), atau diperbarui (koreksi fakta — sistem simpan catatan koreksi).</div>
+</div>
+
+<h3>Alur Breaking News</h3>
+<ol>
+  <li>Editor toggle <code>is_breaking = true</code> pada artikel yang sudah Published</li>
+  <li>Artikel otomatis muncul di breaking news bar di semua halaman</li>
+  <li>Maksimal 3 breaking news aktif sekaligus</li>
+  <li>Editor bisa non-aktifkan breaking news kapan saja tanpa unpublish artikel</li>
+</ol>
+
+<h3>Alur Featured Headline</h3>
+<ol>
+  <li>Editor pilih artikel yang sudah Published → toggle <code>is_featured = true</code></li>
+  <li>Artikel menjadi hero section di homepage</li>
+  <li>Hanya 1 artikel <code>is_featured</code> utama; sistem otomatis unset featured artikel sebelumnya</li>
+</ol>
+
+<h3>Alur Koreksi/Update Artikel</h3>
+<ol>
+  <li>Editor atau Author edit artikel yang sudah Published</li>
+  <li>Isi field "Catatan Koreksi" (opsional) untuk transparansi publik</li>
+  <li>Simpan → artikel ter-update langsung</li>
+  <li>Field <code>updated_at</code> otomatis update; tampil "Diperbarui: [tanggal]" di halaman artikel</li>
+  <li>Revision history tercatat otomatis</li>
+</ol>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 11 ═══ -->
+<section id="s11">
+<h2 class="section-title"><span class="sec-num">11</span>Role & Hak Akses</h2>
+
+<div class="table-wrap"><table>
+<thead><tr>
+  <th>Aksi</th>
+  <th>Super Admin</th>
+  <th>Admin</th>
+  <th>Editor</th>
+  <th>Author</th>
+  <th>SEO Editor</th>
+  <th>Moderator</th>
+</tr></thead>
+<tbody>
+<tr><td>Buat Artikel</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>Edit Artikel (own)</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>Edit Artikel (all)</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>Delete Artikel</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-partial">Own</span></td><td><span class="badge badge-partial">Own Draft</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>Review/Approve</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>Publish Artikel</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>Schedule Publish</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>Edit SEO Fields</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-partial">Own</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>Manage Kategori</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>Manage Tag</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>Manage Banner</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>Manage Users</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>System Settings</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>Lihat Analytics</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-partial">Own</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>Manage Komentar</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-yes">✓</span></td></tr>
+<tr><td>Activity Log</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>Breaking News</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td></tr>
+<tr><td>Featured/Trending</td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-yes">✓</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td><td><span class="badge badge-no">✗</span></td></tr>
+</tbody>
+</table></div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 12 ═══ -->
+<section id="s12">
+<h2 class="section-title"><span class="sec-num">12</span>Entitas Data</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Entitas</th><th>Tujuan</th><th>Field Utama</th><th>Relasi</th></tr></thead>
+<tbody>
+<tr><td><strong>users</strong></td><td>Semua user sistem</td><td>id, name, email, password_hash, role_id, avatar, bio, is_active, created_at</td><td>roles, articles (as author)</td></tr>
+<tr><td><strong>roles</strong></td><td>Role manajemen akses</td><td>id, name, slug, description</td><td>users, permissions</td></tr>
+<tr><td><strong>permissions</strong></td><td>Unit aksi yang bisa diberi ke role</td><td>id, name, slug, module</td><td>roles (many-to-many)</td></tr>
+<tr><td><strong>articles</strong></td><td>Entitas berita utama</td><td>id, title, slug, body, excerpt, cover_image, author_id, category_id, status, published_at, scheduled_at, is_breaking, is_featured, view_count, seo_title, seo_desc, canonical_url, created_at, updated_at, deleted_at</td><td>users, categories, tags, media, revisions</td></tr>
+<tr><td><strong>article_revisions</strong></td><td>Riwayat versi artikel</td><td>id, article_id, body, title, changed_by, created_at</td><td>articles, users</td></tr>
+<tr><td><strong>categories</strong></td><td>Kanal berita utama</td><td>id, name, slug, description, parent_id, order, is_active, seo_title, seo_desc</td><td>articles, subcategories (self-join)</td></tr>
+<tr><td><strong>tags</strong></td><td>Label topik fleksibel</td><td>id, name, slug, description, created_at</td><td>articles (many-to-many)</td></tr>
+<tr><td><strong>article_tags</strong></td><td>Pivot artikel-tag</td><td>article_id, tag_id</td><td>articles, tags</td></tr>
+<tr><td><strong>media</strong></td><td>Aset file media</td><td>id, filename, path, url, type, size, alt_text, caption, uploader_id, created_at</td><td>users</td></tr>
+<tr><td><strong>pages</strong></td><td>Halaman statis (tentang, dll)</td><td>id, title, slug, body, is_published, seo_title, seo_desc, updated_at</td><td>—</td></tr>
+<tr><td><strong>banners</strong></td><td>Iklan/banner placement</td><td>id, name, image_url, link_url, slot, is_active, start_date, end_date, click_count</td><td>—</td></tr>
+<tr><td><strong>trending_topics</strong></td><td>Trending yang dikurasi editor</td><td>id, label, link_url, order, is_active, expires_at, created_by</td><td>users</td></tr>
+<tr><td><strong>breaking_news</strong></td><td>State breaking news aktif</td><td>id, article_id, is_active, order, created_at</td><td>articles</td></tr>
+<tr><td><strong>article_views</strong></td><td>Tracking view per artikel</td><td>id, article_id, ip_hash, user_agent, created_at</td><td>articles</td></tr>
+<tr><td><strong>audit_logs</strong></td><td>Log semua aksi admin</td><td>id, user_id, action, target_type, target_id, payload_json, ip, created_at</td><td>users</td></tr>
+<tr><td><strong>settings</strong></td><td>Konfigurasi global sistem</td><td>id, key, value, group, updated_at</td><td>—</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 13 ═══ -->
+<section id="s13">
+<h2 class="section-title"><span class="sec-num">13</span>Database Schema (SQL)</h2>
+
+<div class="sql-block">
+  <div class="sql-label">articles table</div>
+  <pre><code><span class="kw">CREATE TABLE</span> <span class="tb">articles</span> (
+  <span class="col">id</span>            <span class="tp">BIGINT UNSIGNED</span> <span class="kw">PRIMARY KEY AUTO_INCREMENT</span>,
+  <span class="col">title</span>         <span class="tp">VARCHAR(255)</span> <span class="kw">NOT NULL</span>,
+  <span class="col">slug</span>          <span class="tp">VARCHAR(255)</span> <span class="kw">NOT NULL UNIQUE</span>,
+  <span class="col">excerpt</span>       <span class="tp">TEXT</span>,
+  <span class="col">body</span>          <span class="tp">LONGTEXT</span> <span class="kw">NOT NULL</span>,
+  <span class="col">cover_image</span>   <span class="tp">VARCHAR(500)</span>,
+  <span class="col">cover_caption</span> <span class="tp">VARCHAR(255)</span>,
+  <span class="col">author_id</span>     <span class="tp">BIGINT UNSIGNED</span> <span class="kw">NOT NULL</span>,
+  <span class="col">category_id</span>   <span class="tp">BIGINT UNSIGNED</span> <span class="kw">NOT NULL</span>,
+  <span class="col">status</span>        <span class="tp">ENUM</span>(<span class="tp">'draft','in_review','needs_revision','approved',
+                     'scheduled','published','unpublished','archived','rejected'</span>)
+                <span class="kw">DEFAULT</span> <span class="tp">'draft'</span>,
+  <span class="col">published_at</span>  <span class="tp">TIMESTAMP NULL</span>,
+  <span class="col">scheduled_at</span>  <span class="tp">TIMESTAMP NULL</span>,
+  <span class="col">is_breaking</span>   <span class="tp">TINYINT(1)</span> <span class="kw">DEFAULT</span> 0,
+  <span class="col">is_featured</span>   <span class="tp">TINYINT(1)</span> <span class="kw">DEFAULT</span> 0,
+  <span class="col">view_count</span>    <span class="tp">BIGINT UNSIGNED</span> <span class="kw">DEFAULT</span> 0,
+  <span class="col">seo_title</span>     <span class="tp">VARCHAR(65)</span>,
+  <span class="col">seo_desc</span>      <span class="tp">VARCHAR(165)</span>,
+  <span class="col">canonical_url</span> <span class="tp">VARCHAR(500)</span>,
+  <span class="col">correction_note</span> <span class="tp">TEXT</span>,
+  <span class="col">read_time_min</span> <span class="tp">TINYINT UNSIGNED</span>,
+  <span class="col">created_at</span>    <span class="tp">TIMESTAMP</span> <span class="kw">DEFAULT</span> <span class="tp">CURRENT_TIMESTAMP</span>,
+  <span class="col">updated_at</span>    <span class="tp">TIMESTAMP</span> <span class="kw">ON UPDATE</span> <span class="tp">CURRENT_TIMESTAMP</span>,
+  <span class="col">deleted_at</span>    <span class="tp">TIMESTAMP NULL</span>,
+  <span class="kw">INDEX</span> idx_status (<span class="col">status</span>),
+  <span class="kw">INDEX</span> idx_published (<span class="col">published_at</span>),
+  <span class="kw">INDEX</span> idx_author (<span class="col">author_id</span>),
+  <span class="kw">INDEX</span> idx_category (<span class="col">category_id</span>),
+  <span class="kw">FULLTEXT</span> idx_search (<span class="col">title, body</span>),
+  <span class="kw">FOREIGN KEY</span> (<span class="col">author_id</span>) <span class="kw">REFERENCES</span> <span class="tb">users</span>(<span class="col">id</span>),
+  <span class="kw">FOREIGN KEY</span> (<span class="col">category_id</span>) <span class="kw">REFERENCES</span> <span class="tb">categories</span>(<span class="col">id</span>)
+);</code></pre>
+</div>
+
+<div class="sql-block">
+  <div class="sql-label">users table</div>
+  <pre><code><span class="kw">CREATE TABLE</span> <span class="tb">users</span> (
+  <span class="col">id</span>            <span class="tp">BIGINT UNSIGNED</span> <span class="kw">PRIMARY KEY AUTO_INCREMENT</span>,
+  <span class="col">name</span>          <span class="tp">VARCHAR(100)</span> <span class="kw">NOT NULL</span>,
+  <span class="col">slug</span>          <span class="tp">VARCHAR(100)</span> <span class="kw">UNIQUE</span>,
+  <span class="col">email</span>         <span class="tp">VARCHAR(255)</span> <span class="kw">NOT NULL UNIQUE</span>,
+  <span class="col">password</span>      <span class="tp">VARCHAR(255)</span> <span class="kw">NOT NULL</span>,
+  <span class="col">role_id</span>       <span class="tp">BIGINT UNSIGNED</span> <span class="kw">NOT NULL</span>,
+  <span class="col">avatar</span>        <span class="tp">VARCHAR(500)</span>,
+  <span class="col">bio</span>           <span class="tp">TEXT</span>,
+  <span class="col">social_twitter</span> <span class="tp">VARCHAR(100)</span>,
+  <span class="col">social_instagram</span> <span class="tp">VARCHAR(100)</span>,
+  <span class="col">is_active</span>     <span class="tp">TINYINT(1)</span> <span class="kw">DEFAULT</span> 1,
+  <span class="col">last_login_at</span> <span class="tp">TIMESTAMP NULL</span>,
+  <span class="col">created_at</span>    <span class="tp">TIMESTAMP</span> <span class="kw">DEFAULT</span> <span class="tp">CURRENT_TIMESTAMP</span>,
+  <span class="col">updated_at</span>    <span class="tp">TIMESTAMP</span> <span class="kw">ON UPDATE</span> <span class="tp">CURRENT_TIMESTAMP</span>,
+  <span class="kw">FOREIGN KEY</span> (<span class="col">role_id</span>) <span class="kw">REFERENCES</span> <span class="tb">roles</span>(<span class="col">id</span>)
+);</code></pre>
+</div>
+
+<div class="sql-block">
+  <div class="sql-label">categories table</div>
+  <pre><code><span class="kw">CREATE TABLE</span> <span class="tb">categories</span> (
+  <span class="col">id</span>        <span class="tp">BIGINT UNSIGNED</span> <span class="kw">PRIMARY KEY AUTO_INCREMENT</span>,
+  <span class="col">name</span>      <span class="tp">VARCHAR(100)</span> <span class="kw">NOT NULL</span>,
+  <span class="col">slug</span>      <span class="tp">VARCHAR(100)</span> <span class="kw">NOT NULL UNIQUE</span>,
+  <span class="col">parent_id</span> <span class="tp">BIGINT UNSIGNED NULL</span>, <span class="cm">-- NULL = kategori utama</span>
+  <span class="col">description</span> <span class="tp">TEXT</span>,
+  <span class="col">order</span>     <span class="tp">TINYINT UNSIGNED</span> <span class="kw">DEFAULT</span> 0,
+  <span class="col">is_active</span> <span class="tp">TINYINT(1)</span> <span class="kw">DEFAULT</span> 1,
+  <span class="col">seo_title</span> <span class="tp">VARCHAR(65)</span>,
+  <span class="col">seo_desc</span>  <span class="tp">VARCHAR(165)</span>,
+  <span class="kw">FOREIGN KEY</span> (<span class="col">parent_id</span>) <span class="kw">REFERENCES</span> <span class="tb">categories</span>(<span class="col">id</span>)
+);</code></pre>
+</div>
+
+<div class="sql-block">
+  <div class="sql-label">article_tags pivot</div>
+  <pre><code><span class="kw">CREATE TABLE</span> <span class="tb">article_tags</span> (
+  <span class="col">article_id</span> <span class="tp">BIGINT UNSIGNED</span> <span class="kw">NOT NULL</span>,
+  <span class="col">tag_id</span>     <span class="tp">BIGINT UNSIGNED</span> <span class="kw">NOT NULL</span>,
+  <span class="kw">PRIMARY KEY</span> (<span class="col">article_id</span>, <span class="col">tag_id</span>),
+  <span class="kw">FOREIGN KEY</span> (<span class="col">article_id</span>) <span class="kw">REFERENCES</span> <span class="tb">articles</span>(<span class="col">id</span>),
+  <span class="kw">FOREIGN KEY</span> (<span class="col">tag_id</span>) <span class="kw">REFERENCES</span> <span class="tb">tags</span>(<span class="col">id</span>)
+);</code></pre>
+</div>
+
+<div class="sql-block">
+  <div class="sql-label">banners table</div>
+  <pre><code><span class="kw">CREATE TABLE</span> <span class="tb">banners</span> (
+  <span class="col">id</span>         <span class="tp">BIGINT UNSIGNED</span> <span class="kw">PRIMARY KEY AUTO_INCREMENT</span>,
+  <span class="col">name</span>       <span class="tp">VARCHAR(100)</span> <span class="kw">NOT NULL</span>,
+  <span class="col">image_url</span>  <span class="tp">VARCHAR(500)</span> <span class="kw">NOT NULL</span>,
+  <span class="col">link_url</span>   <span class="tp">VARCHAR(500)</span>,
+  <span class="col">slot</span>       <span class="tp">ENUM</span>(<span class="tp">'leaderboard','rectangle','billboard','mobile_sticky',
+                  'infeed_1','infeed_2'</span>),
+  <span class="col">is_active</span>  <span class="tp">TINYINT(1)</span> <span class="kw">DEFAULT</span> 1,
+  <span class="col">start_date</span> <span class="tp">DATE</span>,
+  <span class="col">end_date</span>   <span class="tp">DATE</span>,
+  <span class="col">click_count</span> <span class="tp">BIGINT UNSIGNED</span> <span class="kw">DEFAULT</span> 0,
+  <span class="col">created_at</span> <span class="tp">TIMESTAMP</span> <span class="kw">DEFAULT</span> <span class="tp">CURRENT_TIMESTAMP</span>
+);</code></pre>
+</div>
+
+<div class="sql-block">
+  <div class="sql-label">audit_logs table</div>
+  <pre><code><span class="kw">CREATE TABLE</span> <span class="tb">audit_logs</span> (
+  <span class="col">id</span>          <span class="tp">BIGINT UNSIGNED</span> <span class="kw">PRIMARY KEY AUTO_INCREMENT</span>,
+  <span class="col">user_id</span>     <span class="tp">BIGINT UNSIGNED</span>,
+  <span class="col">action</span>      <span class="tp">VARCHAR(100)</span> <span class="kw">NOT NULL</span>, <span class="cm">-- e.g. 'article.publish'</span>
+  <span class="col">target_type</span> <span class="tp">VARCHAR(50)</span>,            <span class="cm">-- e.g. 'Article'</span>
+  <span class="col">target_id</span>   <span class="tp">BIGINT UNSIGNED</span>,
+  <span class="col">payload</span>     <span class="tp">JSON</span>,
+  <span class="col">ip_address</span>  <span class="tp">VARCHAR(45)</span>,
+  <span class="col">created_at</span>  <span class="tp">TIMESTAMP</span> <span class="kw">DEFAULT</span> <span class="tp">CURRENT_TIMESTAMP</span>,
+  <span class="kw">INDEX</span> idx_user (<span class="col">user_id</span>),
+  <span class="kw">INDEX</span> idx_target (<span class="col">target_type</span>, <span class="col">target_id</span>),
+  <span class="kw">INDEX</span> idx_created (<span class="col">created_at</span>)
+);</code></pre>
+</div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 14 ═══ -->
+<section id="s14">
+<h2 class="section-title"><span class="sec-num">14</span>API Endpoints Konseptual</h2>
+
+<h3>A. Public API</h3>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/articles</code><span class="endpoint-desc">List artikel published; query: page, limit, category, tag, sort</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/articles/{slug}</code><span class="endpoint-desc">Detail artikel by slug; increment view count</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/articles/popular</code><span class="endpoint-desc">Artikel terpopuler; query: period (24h/7d/30d), limit</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/articles/featured</code><span class="endpoint-desc">Hero artikel untuk homepage</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/articles/breaking</code><span class="endpoint-desc">Breaking news aktif</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/articles/{slug}/related</code><span class="endpoint-desc">Related posts berdasarkan kategori & tag</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/categories</code><span class="endpoint-desc">Semua kategori aktif + subkategori</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/categories/{slug}/articles</code><span class="endpoint-desc">Artikel per kategori, paginated</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/tags/{slug}/articles</code><span class="endpoint-desc">Artikel per tag</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/search</code><span class="endpoint-desc">Full-text search; query: q, category, sort, page</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/trending</code><span class="endpoint-desc">Trending topics aktif</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/authors/{slug}</code><span class="endpoint-desc">Profil author + artikel terbaru</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/banners/{slot}</code><span class="endpoint-desc">Banner aktif untuk slot tertentu</span></div>
+
+<h3>B. Admin API (Semua Butuh Auth JWT)</h3>
+<div class="endpoint"><span class="method method-post">POST</span><code class="endpoint-path">/api/admin/auth/login</code><span class="endpoint-desc">Login; body: email, password → JWT token</span></div>
+<div class="endpoint"><span class="method method-post">POST</span><code class="endpoint-path">/api/admin/auth/logout</code><span class="endpoint-desc">Invalidate token</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/admin/articles</code><span class="endpoint-desc">List artikel (semua status) dengan filter; Author lihat own only</span></div>
+<div class="endpoint"><span class="method method-post">POST</span><code class="endpoint-path">/api/admin/articles</code><span class="endpoint-desc">Buat artikel baru; body: semua field artikel</span></div>
+<div class="endpoint"><span class="method method-put">PUT</span><code class="endpoint-path">/api/admin/articles/{id}</code><span class="endpoint-desc">Update artikel; auto-save revision</span></div>
+<div class="endpoint"><span class="method method-patch">PATCH</span><code class="endpoint-path">/api/admin/articles/{id}/status</code><span class="endpoint-desc">Ubah status (submit, approve, reject, publish, unpublish, archive)</span></div>
+<div class="endpoint"><span class="method method-delete">DEL</span><code class="endpoint-path">/api/admin/articles/{id}</code><span class="endpoint-desc">Soft delete ke trash; Admin+ only</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/admin/articles/{id}/revisions</code><span class="endpoint-desc">Riwayat revisi artikel</span></div>
+<div class="endpoint"><span class="method method-post">POST</span><code class="endpoint-path">/api/admin/media/upload</code><span class="endpoint-desc">Upload file; multipart/form-data; max 5MB</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/admin/media</code><span class="endpoint-desc">List media library dengan search & filter</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/admin/categories</code><span class="endpoint-desc">List semua kategori</span></div>
+<div class="endpoint"><span class="method method-post">POST</span><code class="endpoint-path">/api/admin/categories</code><span class="endpoint-desc">Buat kategori/subkategori baru; Admin+ only</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/admin/users</code><span class="endpoint-desc">List users; Admin+ only</span></div>
+<div class="endpoint"><span class="method method-post">POST</span><code class="endpoint-path">/api/admin/users</code><span class="endpoint-desc">Undang user baru; body: name, email, role_id</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/admin/banners</code><span class="endpoint-desc">List banner; Admin+ only</span></div>
+<div class="endpoint"><span class="method method-post">POST</span><code class="endpoint-path">/api/admin/banners</code><span class="endpoint-desc">Buat banner baru</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/admin/analytics/overview</code><span class="endpoint-desc">Ringkasan analytics; query: date_from, date_to</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/admin/logs</code><span class="endpoint-desc">Activity log; query: user_id, action, page</span></div>
+<div class="endpoint"><span class="method method-get">GET</span><code class="endpoint-path">/api/admin/dashboard</code><span class="endpoint-desc">Data ringkasan dashboard: artikel hari ini, pending review, top artikel</span></div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 15 ═══ -->
+<section id="s15">
+<h2 class="section-title"><span class="sec-num">15</span>Kebutuhan Non-Fungsional</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Aspek</th><th>Target</th><th>Strategi</th></tr></thead>
+<tbody>
+<tr><td>LCP (Largest Contentful Paint)</td><td>&lt; 2.5 detik</td><td>Image lazy load, WebP, CDN, server-side render</td></tr>
+<tr><td>FID / INP</td><td>&lt; 100ms</td><td>Minimalkan JS blocking, code splitting</td></tr>
+<tr><td>CLS</td><td>&lt; 0.1</td><td>Set width/height explicit pada semua gambar</td></tr>
+<tr><td>Lighthouse Score</td><td>≥ 90 (Performance, SEO, Accessibility)</td><td>Audit setiap release</td></tr>
+<tr><td>Mobile responsiveness</td><td>100% fungsional 320–1920px</td><td>Mobile-first CSS, test di real device</td></tr>
+<tr><td>Availability</td><td>99.5% uptime</td><td>Health check, auto-restart, monitoring</td></tr>
+<tr><td>Concurrent users</td><td>10.000 user simultan (V1)</td><td>Caching agresif, load balancer fase 2</td></tr>
+<tr><td>Caching</td><td>Homepage: TTL 5 menit; Artikel: TTL 30 menit</td><td>Redis / CDN edge cache</td></tr>
+<tr><td>Image optimization</td><td>Auto WebP, max 100KB thumbnail</td><td>Sharp.js / Imgproxy / Cloudinary</td></tr>
+<tr><td>Browser support</td><td>Chrome 90+, Firefox 88+, Safari 14+, Edge 90+</td><td>Autoprefixer, transpile modern JS</td></tr>
+<tr><td>Security</td><td>OWASP Top 10 compliant</td><td>CSP header, HTTPS only, input sanitization</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 16 ═══ -->
+<section id="s16">
+<h2 class="section-title"><span class="sec-num">16</span>SEO Requirements</h2>
+
+<h3>URL Structure</h3>
+<ul>
+  <li>Artikel: <code>/kategori-slug/judul-artikel-slug</code> (max 70 karakter total)</li>
+  <li>Slug: lowercase, hyphens, no special chars, no stop words</li>
+  <li>Auto-generate slug dari judul, manual override tersedia</li>
+</ul>
+
+<h3>Meta & OG Tags</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Tag</th><th>Sumber Data</th><th>Fallback</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;title&gt;</code></td><td>seo_title || title + " - TitikFakta"</td><td>Nama situs</td></tr>
+<tr><td><code>meta description</code></td><td>seo_desc || excerpt auto (150 char)</td><td>Tagline situs</td></tr>
+<tr><td><code>canonical</code></td><td>canonical_url || URL halaman</td><td>URL halaman</td></tr>
+<tr><td><code>og:title</code></td><td>seo_title || title</td><td>—</td></tr>
+<tr><td><code>og:description</code></td><td>seo_desc || excerpt</td><td>—</td></tr>
+<tr><td><code>og:image</code></td><td>cover_image (min 1200×630px)</td><td>Default OG image</td></tr>
+<tr><td><code>og:type</code></td><td>"article"</td><td>—</td></tr>
+<tr><td><code>article:published_time</code></td><td>published_at (ISO 8601)</td><td>—</td></tr>
+<tr><td><code>twitter:card</code></td><td>"summary_large_image"</td><td>—</td></tr>
+</tbody>
+</table></div>
+
+<h3>Structured Data (Schema.org)</h3>
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Judul Artikel",
+  "image": ["https://titikfakta.com/img/cover.webp"],
+  "datePublished": "2025-06-01T08:00:00+07:00",
+  "dateModified": "2025-06-02T10:30:00+07:00",
+  "author": { "@type": "Person", "name": "Nama Author" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TitikFakta",
+    "logo": { "@type": "ImageObject", "url": "https://titikfakta.com/logo.png" }
+  },
+  "description": "Deskripsi artikel..."
+}</code></pre>
+
+<h3>Sitemap & Robots</h3>
+<ul>
+  <li><code>sitemap.xml</code>: otomatis di-generate, dibagi per bulan (sitemap_articles_2025_01.xml)</li>
+  <li><code>sitemap_index.xml</code>: index semua sitemap</li>
+  <li><code>robots.txt</code>: Allow semua kecuali <code>/admin/</code>, <code>/api/</code></li>
+  <li>Halaman search: <code>noindex</code></li>
+  <li>Halaman tag dengan artikel &lt; 3: <code>noindex</code></li>
+  <li>Pagination: <code>rel="next"</code> dan <code>rel="prev"</code></li>
+</ul>
+</section>
+
+<hr class="sec-divider">
+
+<!-- SECTION 17 REMOVED -->
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 18 ═══ -->
+<section id="s18">
+<h2 class="section-title"><span class="sec-num">18</span>Analytics & Reporting</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Metrik</th><th>Cara Ukur</th><th>Tampil Di</th></tr></thead>
+<tbody>
+<tr><td>Views per artikel</td><td>Increment view_count + log article_views</td><td>Halaman artikel, Admin dashboard</td></tr>
+<tr><td>Unique visitors</td><td>Google Analytics 4 / Plausible</td><td>Admin analytics</td></tr>
+<tr><td>Artikel terpopuler</td><td>Sort view_count DESC per periode</td><td>Homepage sidebar, Admin dashboard</td></tr>
+<tr><td>Kategori terpopuler</td><td>Agregasi view per kategori</td><td>Admin analytics</td></tr>
+<tr><td>Trending tags</td><td>Artikel dengan tag tersebut dalam 24 jam</td><td>Admin analytics</td></tr>
+<tr><td>Top authors</td><td>Jumlah artikel + total view per author</td><td>Admin analytics</td></tr>
+<tr><td>Publish frequency</td><td>Count artikel published per hari/minggu</td><td>Admin dashboard</td></tr>
+<tr><td>Artikel pending review</td><td>Count status in_review</td><td>Admin dashboard (alert)</td></tr>
+
+</tbody>
+</table></div>
+
+<p>TitikFakta menggunakan kombinasi <strong>internal view counter</strong> (untuk terpopuler) dan <strong>Google Analytics 4</strong> (untuk deep analytics). Plausible.io direkomendasikan sebagai alternatif privacy-friendly.</p>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 19 ═══ -->
+<section id="s19">
+<h2 class="section-title"><span class="sec-num">19</span>Security Requirements</h2>
+
+<ul>
+  <li><strong>Password:</strong> Bcrypt/Argon2, minimum 8 karakter, wajib mix huruf+angka</li>
+  <li><strong>Session:</strong> JWT dengan expiry 8 jam; refresh token 30 hari</li>
+  <li><strong>CSRF:</strong> CSRF token pada semua form POST di CMS</li>
+  <li><strong>XSS:</strong> Sanitasi semua input; body artikel di-render via DOMPurify</li>
+  <li><strong>SQL Injection:</strong> Wajib parameterized query / ORM; tidak ada raw query langsung dari input</li>
+  <li><strong>Rate Limiting:</strong> API publik: 100 req/menit; Login: 5 attempt/15 menit</li>
+  <li><strong>File Upload:</strong> Validasi MIME type server-side; scan virus opsional; ganti nama file</li>
+  <li><strong>HTTPS:</strong> SSL/TLS wajib di semua environment; HSTS header aktif</li>
+  <li><strong>Admin Route:</strong> IP whitelist opsional; 2FA untuk Super Admin (fase V2)</li>
+  <li><strong>Audit Log:</strong> Semua aksi destruktif tercatat dengan user + IP + timestamp</li>
+  <li><strong>Backup:</strong> Database backup harian, file storage backup mingguan; retention 30 hari</li>
+  <li><strong>Permissions:</strong> Semua permission-check dilakukan server-side, tidak hanya di frontend</li>
+</ul>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 20 ═══ -->
+<section id="s20">
+<h2 class="section-title"><span class="sec-num">20</span>UX/UI Requirements</h2>
+
+<h3>Design System</h3>
+<ul>
+  <li><strong>Warna primer:</strong> Merah #C0392B (brand color), hitam #0F0E0D, putih kecoklatan #FAF8F4</li>
+  <li><strong>Tipografi:</strong> Display font (headline), body font serif/sans yang nyaman dibaca, mono untuk label teknis</li>
+  <li><strong>Grid:</strong> 12-kolom, max-width 1280px, gutter 24px</li>
+  <li><strong>Spacing:</strong> Sistem 4px base unit (4, 8, 12, 16, 24, 32, 48, 64px)</li>
+  <li><strong>Breakpoints:</strong> 320px (mobile), 768px (tablet), 1024px (desktop), 1280px (wide)</li>
+</ul>
+
+<h3>Komponen Kritis</h3>
+<ul>
+  <li><strong>Article Card:</strong> Cover image + kategori chip + judul + author + tanggal + estimasi baca</li>
+  <li><strong>Navbar:</strong> Sticky, logo kiri, navigasi kategori tengah, search + hamburger kanan</li>
+  <li><strong>Mobile Navbar:</strong> Hamburger menu → drawer slide dari kiri</li>
+  <li><strong>Loading State:</strong> Skeleton screen pada semua list/grid artikel</li>
+  <li><strong>Toast Notification:</strong> Muncul pojok kanan atas (success/error/info), auto-dismiss 4 detik</li>
+  <li><strong>Empty State:</strong> Ilustrasi minimal + teks + CTA (misal: "Belum ada artikel di kategori ini")</li>
+  <li><strong>Rich Text Editor:</strong> Toolbar: Bold, Italic, H2/H3, Quote, Link, Image, Video embed, List</li>
+</ul>
+
+<h3>Accessibility</h3>
+<ul>
+  <li>Kontras warna minimum WCAG AA (4.5:1 untuk teks normal)</li>
+  <li>Semua gambar wajib memiliki <code>alt</code> attribute</li>
+  <li>Navigasi keyboard penuh (Tab, Enter, Escape)</li>
+  <li>ARIA label pada icon button</li>
+  <li>Focus visible pada semua elemen interaktif</li>
+</ul>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 21 ═══ -->
+<section id="s21">
+<h2 class="section-title"><span class="sec-num">21</span>Spesifikasi Halaman Detail</h2>
+
+<h3>A. Homepage</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Section</th><th>Konten</th><th>Data Source</th><th>Rules</th></tr></thead>
+<tbody>
+<tr><td>1. Navbar</td><td>Logo, nav kategori, search</td><td>CMS categories</td><td>Sticky; collapse di mobile</td></tr>
+<tr><td>2. Breaking News Bar</td><td>Ticker teks berita breaking</td><td>breaking_news aktif</td><td>Muncul kondisional</td></tr>
+<tr><td>3. Hero Section</td><td>1 artikel utama + 4 sekunder</td><td>is_featured=true + terbaru</td><td>Hero wajib ada gambar</td></tr>
+<tr><td>4. Trending Topics</td><td>Chips horizontal</td><td>trending_topics aktif</td><td>Max 10 item</td></tr>
+<tr><td>5. Berita Terbaru</td><td>List 10 artikel terbaru</td><td>status=published ORDER BY published_at</td><td>Infinite scroll atau "Load More"</td></tr>
+<tr><td>6. Kanal Berita</td><td>Grid per 3–4 kategori</td><td>Kategori prioritas tinggi</td><td>3 artikel per kanal</td></tr>
+<tr><td>7. Terpopuler</td><td>Sidebar numbered list</td><td>Top 5 by view_count 24h</td><td>Tab: 24h / 7d / Bulan</td></tr>
+<tr><td>8. Banner Mid</td><td>Billboard iklan</td><td>banners slot=billboard</td><td>Tidak tampil jika kosong</td></tr>
+<tr><td>9. Footer</td><td>Navigasi, sosmed, copyright</td><td>Static + CMS settings</td><td>—</td></tr>
+</tbody>
+</table></div>
+
+<h3>D. Halaman Artikel</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Komponen</th><th>Deskripsi</th></tr></thead>
+<tbody>
+<tr><td>Breadcrumb</td><td>Beranda &gt; Kategori &gt; Judul (ditruncate 50 char)</td></tr>
+<tr><td>Judul H1</td><td>Font display, ukuran besar, max 2 baris</td></tr>
+<tr><td>Meta bar</td><td>Avatar author, nama, tanggal publish, tanggal update (jika ada), estimasi baca</td></tr>
+<tr><td>Cover Image</td><td>Full-width, aspect ratio 16:9, lazy load, alt text</td></tr>
+<tr><td>Konten</td><td>Rich text, font serif, line-height 1.75, max-width 720px</td></tr>
+<tr><td>Banner In-Article</td><td>After paragraf ke-3 dan ke-6</td></tr>
+<tr><td>Share Bar</td><td>Sticky kiri desktop; fixed bottom mobile</td></tr>
+<tr><td>Tags</td><td>Chips klik menuju halaman tag</td></tr>
+<tr><td>Author Box</td><td>Foto besar, nama, bio singkat, link ke halaman author</td></tr>
+<tr><td>Related Posts</td><td>Grid 3 kolom, max 6 artikel, same category/tag</td></tr>
+</tbody>
+</table></div>
+
+<h3>L. Dashboard Admin</h3>
+<p>Dashboard menampilkan ringkasan aktivitas redaksi:</p>
+<ul>
+  <li>Statistik kartu: total artikel hari ini, pending review, total publish bulan ini, total pageview</li>
+  <li>Grafik artikel per hari (7 hari terakhir)</li>
+  <li>Daftar artikel terbaru menunggu review (link langsung ke halaman review)</li>
+  <li>Top 5 artikel terpopuler hari ini</li>
+  <li>Activity log terbaru (10 aksi terakhir)</li>
+</ul>
+
+<h3>N. Halaman Editor Artikel Admin</h3>
+<p>Layout dua panel: kiri (form, editor, SEO fields), kanan (sidebar: status, kategori, tag, cover image, scheduling, aksi publish).</p>
+<ul>
+  <li>Auto-save draft setiap 60 detik (toast: "Tersimpan otomatis")</li>
+  <li>Preview button membuka tab baru dengan render artikel</li>
+  <li>Word count + estimasi baca realtime</li>
+  <li>SEO preview: simulasi tampilan di Google SERP</li>
+  <li>Revision history panel (collapsible)</li>
+</ul>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 22 ═══ -->
+<section id="s22">
+<h2 class="section-title"><span class="sec-num">22</span>Prioritas Fitur (MoSCoW)</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Prioritas</th><th>Fitur</th></tr></thead>
+<tbody>
+<tr><td><span class="badge badge-red">Must Have</span></td><td>Homepage, halaman artikel, kategori, tag, search dasar, CMS CRUD artikel, login/auth, SEO meta, sitemap, mobile responsive, role-based access, workflow draft→publish</td></tr>
+<tr><td><span class="badge badge-own">Should Have</span></td><td>Scheduling publish, trending topics, terpopuler, author page, revision history, breaking news, featured headline, banner placeholder, indeks berita, activity log, media library</td></tr>
+<tr><td><span class="badge badge-partial">Could Have</span></td><td>Photo gallery, video embed, dark mode, bookmark artikel, newsletter subscription, estimasi baca, view counter publik, related posts AI-assisted</td></tr>
+<tr><td><span class="badge badge-gray">Won't Have Yet</span></td><td>Komentar pengguna, push notification, aplikasi mobile, multi-language, subscription premium, live blog, podcast, integrasi ad network otomatis</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 23 ═══ -->
+<section id="s23">
+<h2 class="section-title"><span class="sec-num">23</span>MVP Definition</h2>
+
+<div class="callout">
+  <div class="callout-title">MVP Goal</div>
+  <p>TitikFakta MVP harus bisa digunakan oleh tim redaksi untuk mempublish berita dan diakses pembaca dengan pengalaman baca yang baik, dalam waktu pengerjaan yang realistis.</p>
+</div>
+
+<h3>Fitur MVP</h3>
+<div class="two-col">
+  <div>
+    <h4>Portal Publik MVP</h4>
+    <ul class="checklist">
+      <li>Homepage dengan hero + berita terbaru</li>
+      <li>Halaman artikel lengkap</li>
+      <li>Halaman kategori</li>
+      <li>Halaman tag</li>
+      <li>Search dasar</li>
+      <li>Share ke sosmed</li>
+      <li>Mobile responsive</li>
+      <li>Halaman 404</li>
+      <li>Halaman statis (tentang, kontak)</li>
+    </ul>
+  </div>
+  <div>
+    <h4>CMS MVP</h4>
+    <ul class="checklist">
+      <li>Login/logout</li>
+      <li>CRUD artikel dengan rich text editor</li>
+      <li>Upload cover image</li>
+      <li>Kategori & tag management</li>
+      <li>Workflow: draft → review → publish</li>
+      <li>Role: Super Admin, Editor, Author</li>
+      <li>SEO fields per artikel</li>
+      <li>Media library dasar</li>
+      <li>Dashboard ringkasan</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Yang Ditunda dari MVP</h3>
+<ul>
+  <li>Scheduling publish (ditunda ke V1)</li>
+  <li>Breaking news bar (V1)</li>
+  <li>Trending topics (V1)</li>
+  <li>Terpopuler (V1)</li>
+  <li>Author page (V1)</li>
+  <li>Banner ads (V1)</li>
+  <li>Revision history (V1)</li>
+</ul>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 24 ═══ -->
+<section id="s24">
+<h2 class="section-title"><span class="sec-num">24</span>Risiko Produk</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Risiko</th><th>Dampak</th><th>Kemungkinan</th><th>Mitigasi</th></tr></thead>
+<tbody>
+<tr><td>Loading lambat akibat gambar besar</td><td>Tinggi</td><td>Tinggi</td><td>Auto-resize + WebP + lazy load + CDN wajib sejak MVP</td></tr>
+<tr><td>Konten dipublish tanpa review</td><td>Tinggi</td><td>Sedang</td><td>Workflow wajib: Author tidak bisa publish langsung</td></tr>
+<tr><td>Duplikasi slug menyebabkan konflik URL</td><td>Tinggi</td><td>Sedang</td><td>Unique constraint di DB + auto-append angka jika slug sudah ada</td></tr>
+<tr><td>SEO tidak optimal → tidak ter-index Google</td><td>Tinggi</td><td>Sedang</td><td>SEO fields wajib + schema markup sejak hari 1</td></tr>
+<tr><td>XSS di body artikel</td><td>Kritis</td><td>Sedang</td><td>DOMPurify sanitasi wajib setiap render</td></tr>
+<tr><td>Media library penuh / storage habis</td><td>Sedang</td><td>Sedang</td><td>Monitor storage + alert 80%, kompresi otomatis</td></tr>
+<tr><td>Editor tidak familiar dengan CMS</td><td>Sedang</td><td>Tinggi</td><td>UX intuitif + panduan singkat + video onboarding</td></tr>
+<tr><td>Server crash saat traffic spike</td><td>Tinggi</td><td>Rendah</td><td>Cache agresif + CDN + auto-scaling (fase V2)</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 25 ═══ -->
+<section id="s25">
+<h2 class="section-title"><span class="sec-num">25</span>Asumsi & Dependensi</h2>
+
+<h3>Asumsi Produk</h3>
+<ul>
+  <li>Konten hanya dalam Bahasa Indonesia (tidak multi-language di awal)</li>
+  <li>Tidak ada akun pembaca (pembaca anonim)</li>
+  <li>Komentar tidak diaktifkan di MVP</li>
+  <li>Author tidak bisa publish sendiri tanpa approval editor</li>
+  <li>Artikel selalu memiliki 1 kategori utama</li>
+</ul>
+
+<h3>Asumsi Tim</h3>
+<ul>
+  <li>Tim editorial minimal: 1 admin, 1–2 editor, 3–10 author</li>
+  <li>Ada penanggung jawab SEO (bisa merangkap editor)</li>
+  <li>Konten dimoderasi manual sebelum publish</li>
+</ul>
+
+<h3>Dependensi Teknis</h3>
+<ul>
+  <li>Domain dan SSL aktif sebelum launch</li>
+  <li>Google Search Console terhubung sejak hari 1</li>
+  <li>Storage cloud (S3 / DigitalOcean Spaces / Cloudflare R2)</li>
+  <li>Email service (SMTP / Mailgun / Resend) untuk notifikasi internal</li>
+  <li>CDN untuk distribusi aset statis</li>
+</ul>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 26 ═══ -->
+<section id="s26">
+<h2 class="section-title"><span class="sec-num">26</span>Rekomendasi Tech Stack</h2>
+
+<div class="two-col">
+  <div class="feature-card">
+    <div class="feature-card-title">Stack Mahasiswa / Skripsi</div>
+    <div class="table-wrap"><table>
+    <thead><tr><th>Layer</th><th>Teknologi</th></tr></thead>
+    <tbody>
+    <tr><td>Frontend</td><td>Next.js 14 (App Router)</td></tr>
+    <tr><td>Styling</td><td>Tailwind CSS</td></tr>
+    <tr><td>Backend / API</td><td>Next.js API Routes</td></tr>
+    <tr><td>Database</td><td>MySQL (PlanetScale / Railway)</td></tr>
+    <tr><td>ORM</td><td>Prisma</td></tr>
+    <tr><td>Auth</td><td>NextAuth.js</td></tr>
+    <tr><td>Storage</td><td>Cloudflare R2 (gratis)</td></tr>
+    <tr><td>Rich Text Editor</td><td>TipTap</td></tr>
+    <tr><td>Cache</td><td>Next.js ISR / built-in cache</td></tr>
+    <tr><td>Hosting</td><td>Vercel (gratis tier)</td></tr>
+    <tr><td>Analytics</td><td>Plausible.io (open source)</td></tr>
+    </tbody>
+    </table></div>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-title">Stack Production / Media Besar</div>
+    <div class="table-wrap"><table>
+    <thead><tr><th>Layer</th><th>Teknologi</th></tr></thead>
+    <tbody>
+    <tr><td>Frontend</td><td>Next.js 14 (SSR + ISR)</td></tr>
+    <tr><td>Styling</td><td>Tailwind CSS + Radix UI</td></tr>
+    <tr><td>Backend API</td><td>Laravel 11 / Node.js Fastify</td></tr>
+    <tr><td>Database</td><td>MySQL 8 / PostgreSQL</td></tr>
+    <tr><td>ORM</td><td>Eloquent / Drizzle</td></tr>
+    <tr><td>Cache</td><td>Redis</td></tr>
+    <tr><td>Search</td><td>Meilisearch / Elasticsearch</td></tr>
+    <tr><td>Storage</td><td>AWS S3 + Imgproxy</td></tr>
+    <tr><td>CDN</td><td>Cloudflare</td></tr>
+    <tr><td>Auth</td><td>Custom JWT + Redis session</td></tr>
+    <tr><td>Hosting</td><td>VPS (DigitalOcean / AWS EC2)</td></tr>
+    <tr><td>Monitor</td><td>Sentry + Grafana + Uptime Robot</td></tr>
+    </tbody>
+    </table></div>
+  </div>
+</div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 27 ═══ -->
+<section id="s27">
+<h2 class="section-title"><span class="sec-num">27</span>Arsitektur Sistem (High-Level)</h2>
+
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│                        INTERNET                             │
+├──────────────┬──────────────────────────────────────────────┤
+│   Browser    │  Googlebot / Social Crawler                  │
+│   (Pembaca)  │                                              │
+└──────┬───────┴──────────────────────────────────────────────┘
+       │                HTTPS
+       ▼
+┌──────────────────────────────┐
+│   Cloudflare CDN / Edge      │  ← static assets, cache, DDoS protection
+└──────────────┬───────────────┘
+               │
+       ┌───────▼──────────┐
+       │   Next.js App    │  ← SSR + ISR + API Routes
+       │   (Frontend)     │
+       └───────┬──────────┘
+               │ internal API
+       ┌───────▼──────────┐       ┌─────────────┐
+       │   Backend API    │◄─────►│    Redis    │ ← cache, sessions
+       │  (Laravel/Node)  │       └─────────────┘
+       └───────┬──────────┘
+               │
+    ┌──────────┼──────────┐
+    ▼          ▼          ▼
+┌──────┐  ┌───────┐  ┌──────────────┐
+│MySQL │  │ S3/   │  │ Meilisearch  │ ← full-text search
+│  DB  │  │ R2    │  │              │
+└──────┘  └───────┘  └──────────────┘
+  (data)  (media)        (search)
+  
+Background Jobs: Scheduler (cron untuk scheduled publish + sitemap generate)</code></pre>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 28 ═══ -->
+<section id="s28">
+<h2 class="section-title"><span class="sec-num">28</span>Backlog Implementasi</h2>
+
+<div class="phase-block">
+  <div class="phase-header"><span class="phase-num">PHASE 1</span><span class="phase-title">Foundation</span></div>
+  <div class="phase-body">
+    <p><strong>Objective:</strong> Setup infrastruktur dan fondasi codebase.</p>
+    <ul>
+      <li>Setup project (repo, CI/CD, environment dev/staging/prod)</li>
+      <li>Database schema: users, roles, categories, articles, tags, media</li>
+      <li>Auth system (login, JWT, role middleware)</li>
+      <li>Media upload (S3 integration)</li>
+      <li>Design system dasar (Tailwind config, komponen base)</li>
+    </ul>
+    <p><strong>Done:</strong> Developer bisa login ke CMS dan membuat artikel draft.</p>
+  </div>
+</div>
+
+<div class="phase-block">
+  <div class="phase-header"><span class="phase-num">PHASE 2</span><span class="phase-title">Public Portal</span></div>
+  <div class="phase-body">
+    <p><strong>Objective:</strong> Website publik bisa diakses pembaca.</p>
+    <ul>
+      <li>Homepage (hero, berita terbaru, kategori)</li>
+      <li>Halaman artikel (full feature)</li>
+      <li>Halaman kategori & tag</li>
+      <li>Search dasar</li>
+      <li>Halaman statis</li>
+      <li>SEO: meta tag, OG, schema markup, sitemap, robots.txt</li>
+      <li>Mobile responsive + performance optimization</li>
+    </ul>
+    <p><strong>Done:</strong> Portal publik bisa diakses dan artikel bisa dibaca dari mobile.</p>
+  </div>
+</div>
+
+<div class="phase-block">
+  <div class="phase-header"><span class="phase-num">PHASE 3</span><span class="phase-title">CMS Core</span></div>
+  <div class="phase-body">
+    <p><strong>Objective:</strong> Tim redaksi bisa mengelola konten secara penuh.</p>
+    <ul>
+      <li>Rich text editor penuh (TipTap)</li>
+      <li>Workflow lengkap (draft → review → approve → publish)</li>
+      <li>Revision history</li>
+      <li>User & role management</li>
+      <li>Breaking news & featured headline</li>
+      <li>Scheduling publish</li>
+      <li>Activity log</li>
+      <li>Dashboard admin</li>
+    </ul>
+    <p><strong>Done:</strong> Seluruh workflow redaksi berjalan tanpa bypass.</p>
+  </div>
+</div>
+
+<div class="phase-block">
+  <div class="phase-header"><span class="phase-num">PHASE 4</span><span class="phase-title">SEO & Analytics</span></div>
+  <div class="phase-body">
+    <p><strong>Objective:</strong> Optimasi SEO dan visibilitas konten.</p>
+    <ul>
+      <li>Google Search Console integrasi</li>
+      <li>Sitemap otomatis per bulan</li>
+      <li>SEO Editor role + SEO panel</li>
+      <li>View counter + terpopuler</li>
+      <li>Analytics dashboard internal</li>
+      <li>Trending topics management</li>
+    </ul>
+  </div>
+</div>
+
+<div class="phase-block">
+  <div class="phase-header"><span class="phase-num">PHASE 5</span><span class="phase-title">Optimasi & Monetisasi</span></div>
+  <div class="phase-body">
+    <p><strong>Objective:</strong> Performa terbaik dan revenue stream pertama.</p>
+    <ul>
+      <li>Banner ads management (CMS)</li>
+      <li>CDN optimization</li>
+      <li>Cache layer (Redis)</li>
+      <li>Image optimization pipeline</li>
+      <li>Performance audit & perbaikan</li>
+      <li>Lighthouse 90+ semua metrik</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 29 ═══ -->
+<section id="s29">
+<h2 class="section-title"><span class="sec-num">29</span>Timeline Pengerjaan</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Phase</th><th>Solo Dev (Mahasiswa)</th><th>Tim 3–5 Orang</th></tr></thead>
+<tbody>
+<tr><td>Phase 1: Foundation</td><td>2–3 minggu</td><td>1 minggu</td></tr>
+<tr><td>Phase 2: Public Portal</td><td>3–4 minggu</td><td>1.5 minggu</td></tr>
+<tr><td>Phase 3: CMS Core</td><td>4–5 minggu</td><td>2 minggu</td></tr>
+<tr><td>Phase 4: SEO & Analytics</td><td>2 minggu</td><td>1 minggu</td></tr>
+<tr><td>Phase 5: Monetisasi</td><td>1–2 minggu</td><td>1 minggu</td></tr>
+<tr><td><strong>Total MVP (Phase 1–2)</strong></td><td><strong>5–7 minggu</strong></td><td><strong>2.5 minggu</strong></td></tr>
+<tr><td><strong>Total V1 Lengkap</strong></td><td><strong>12–16 minggu</strong></td><td><strong>6–8 minggu</strong></td></tr>
+</tbody>
+</table></div>
+
+<div class="callout info">
+  <div class="callout-title">Catatan</div>
+  <p>Timeline di atas mengasumsikan developer sudah familiar dengan tech stack yang dipilih. Tambahkan 30–40% buffer untuk bug fixing, review, dan revisi desain.</p>
+</div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 30 ═══ -->
+<section id="s30">
+<h2 class="section-title"><span class="sec-num">30</span>Acceptance Criteria Global</h2>
+
+<ul class="checklist">
+  <li done>Pembaca dapat membuka homepage dan membaca artikel tanpa login</li>
+  <li done>Artikel muncul di Google Search dalam 7 hari setelah publish</li>
+  <li done>Semua halaman lolos Lighthouse Performance ≥ 90</li>
+  <li done>Semua gambar memiliki alt text</li>
+  <li done>Tidak ada artikel yang bisa publish tanpa melalui review editor</li>
+  <li done>Author tidak bisa mengedit artikel orang lain</li>
+  <li done>Semua aksi destruktif (hapus, unpublish) tercatat di audit log</li>
+  <li done>Rich text editor mendukung heading, bold, italic, link, gambar, video embed</li>
+  <li done>Scheduling publish berjalan tepat waktu (±5 menit)</li>
+  <li done>Search menampilkan hasil dalam &lt; 1 detik</li>
+  <li done>CMS bisa diakses di mobile (responsive)</li>
+  <li done>Sitemap.xml ter-update otomatis setiap artikel baru dipublish</li>
+  <li done>Breaking news muncul di semua halaman saat diaktifkan</li>
+  <li done>Slot banner kosong tidak menampilkan ruang kosong</li>
+  <li done>Session expired tidak menyebabkan data hilang (auto-save)</li>
+</ul>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 31 ═══ -->
+<section id="s31">
+<h2 class="section-title"><span class="sec-num">31</span>Open Questions</h2>
+
+<ol>
+  <li>Apakah sistem komentar akan diaktifkan? Jika ya, apakah moderasi manual atau otomatis?</li>
+  <li>Apakah ada rencana multi-language (Bahasa Inggris) dalam 12 bulan pertama?</li>
+  <li>Apakah artikel bisa multi-page, atau selalu single page?</li>
+  <li>Apakah akan ada integrasi ad network otomatis (Google AdSense) atau hanya banner manual?</li>
+  <li>Apakah ada live blog untuk peristiwa besar (pemilu, bencana)?</li>
+  <li>Apakah breaking news ditentukan manual oleh editor atau ada kriteria otomatis?</li>
+  <li>Apakah ada fitur subscription/newsletter untuk pembaca?</li>
+  <li>Apakah ada rencana aplikasi mobile native dalam roadmap?</li>
+  <li>Apakah akan ada pembeda konten premium vs gratis?</li>
+  <li>Apakah ada integrasi dengan Google News / Apple News?</li>
+  <li>Apakah author bisa memiliki lebih dari satu role (misal: author sekaligus SEO editor)?</li>
+  <li>Apakah ada kewajiban pembaca untuk menerima cookie consent (GDPR/UU PDP Indonesia)?</li>
+</ol>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══ SECTION 32 ═══ -->
+<section id="s32">
+<h2 class="section-title"><span class="sec-num">32</span>Penutup</h2>
+
+<div class="highlight-box">
+  <h4>Ringkasan Rekomendasi</h4>
+  <p>TitikFakta dirancang sebagai portal berita yang benar-benar siap bersaing — bukan hanya sebagai proyek latihan, tetapi sebagai platform media digital yang dapat berkembang. PRD ini menetapkan standar tinggi yang realistis dan implementatif.</p>
+</div>
+
+<h3>Saran MVP Terbaik</h3>
+<p>Prioritaskan <strong>portal publik + workflow editorial dasar</strong>. Luncurkan dengan 20–30 artikel pilihan, homepage yang bersih, dan CMS yang stabil. SEO dari hari pertama adalah investasi yang tidak boleh ditunda.</p>
+
+<h3>Urutan Pengerjaan yang Disarankan</h3>
+<ol>
+  <li><strong>Database schema</strong> (foundation, tidak bisa diubah sembarangan nanti)</li>
+  <li><strong>Auth & role system</strong> (semua modul bergantung pada ini)</li>
+  <li><strong>CMS artikel basic</strong> (tim editorial perlu ini untuk mulai bekerja)</li>
+  <li><strong>Public portal MVP</strong> (homepage + artikel + kategori)</li>
+  <li><strong>SEO essentials</strong> (meta, schema, sitemap)</li>
+  <li><strong>Workflow lengkap</strong> (review, approve, scheduling)</li>
+  <li><strong>Analytics & monetisasi</strong></li>
+</ol>
+
+<h3>Keputusan Penting yang Harus Diputuskan Lebih Dulu</h3>
+<ul>
+  <li>Pilih tech stack (Next.js + Prisma untuk kecepatan vs Laravel untuk tim PHP)</li>
+  <li>Tentukan apakah komentar diaktifkan atau tidak</li>
+  <li>Tentukan model monetisasi: banner manual vs AdSense otomatis</li>
+  <li>Tentukan struktur kategori awal (Politik, Ekonomi, Teknologi, Olahraga, dll.)</li>
+  <li>Pastikan domain dan hosting sudah disiapkan sebelum development</li>
+</ul>
+</section>
+
+<hr class="sec-divider">
+
+<!-- ═══════════════ LAMPIRAN ═══════════════ -->
+
+<section id="app-a">
+<h2 class="section-title"><span class="sec-num">A</span>Checklist Fitur Final TitikFakta</h2>
+
+<h3>Portal Publik</h3>
+<ul class="checklist">
+  <li>Homepage dengan hero, berita terbaru, trending, terpopuler</li>
+  <li>Breaking news bar (kondisional)</li>
+  <li>Halaman kategori + subkategori</li>
+  <li>Halaman artikel (judul, meta, konten, share, related)</li>
+  <li>Breadcrumb navigasi</li>
+  <li>Author box + halaman author</li>
+  <li>Estimasi waktu baca</li>
+  <li>Share ke WhatsApp, Facebook, Twitter, Copy Link</li>
+  <li>Halaman tag</li>
+  <li>Search dengan filter</li>
+  <li>Halaman indeks berita</li>
+  <li>Halaman terbaru & terpopuler</li>
+  <li>Halaman trending</li>
+  <li>Galeri foto</li>
+  <li>Video embed</li>
+  <li>Banner ads placeholder (7 slot)</li>
+  <li>Halaman statis (tentang, kontak, privasi, syarat, disclaimer)</li>
+  <li>Halaman 404 custom</li>
+  <li>Sitemap.xml otomatis</li>
+  <li>Schema markup NewsArticle</li>
+  <li>Open Graph & Twitter Card</li>
+  <li>Mobile responsive (320–1920px)</li>
+</ul>
+
+<h3>CMS/Admin</h3>
+<ul class="checklist">
+  <li>Login dengan brute force protection</li>
+  <li>Dashboard ringkasan</li>
+  <li>CRUD artikel dengan rich text editor</li>
+  <li>Upload cover image + media library</li>
+  <li>Workflow editorial lengkap (9 status)</li>
+  <li>Scheduling publish</li>
+  <li>Revision history (20 versi)</li>
+  <li>SEO panel per artikel (preview SERP)</li>
+  <li>Manage kategori & subkategori</li>
+  <li>Manage tag</li>
+  <li>Manage users & roles</li>
+  <li>Manage banner/iklan</li>
+  <li>Manage halaman statis</li>
+  <li>Breaking news management</li>
+  <li>Featured/headline management</li>
+  <li>Trending topics management</li>
+  <li>Activity log</li>
+  <li>Trash & restore</li>
+  <li>Analytics overview</li>
+  <li>System settings</li>
+  <li>Auto-save draft (60 detik)</li>
+  <li>Preview artikel</li>
+</ul>
+</section>
+
+<hr class="sec-divider">
+
+<section id="app-b">
+<h2 class="section-title"><span class="sec-num">B</span>Rekomendasi Urutan Pembuatan Database</h2>
+<ol>
+  <li><code>roles</code> — tanpa FK, tabel paling dasar</li>
+  <li><code>permissions</code> — tanpa FK</li>
+  <li><code>role_permissions</code> (pivot) — setelah roles & permissions</li>
+  <li><code>users</code> — butuh role_id → roles</li>
+  <li><code>categories</code> — self-referencing (parent_id), buat dulu tanpa FK, tambah constraint setelah</li>
+  <li><code>tags</code> — independen</li>
+  <li><code>media</code> — butuh uploader_id → users</li>
+  <li><code>articles</code> — butuh author_id → users, category_id → categories</li>
+  <li><code>article_tags</code> (pivot) — butuh articles & tags</li>
+  <li><code>article_revisions</code> — butuh articles & users</li>
+  <li><code>article_views</code> — butuh articles</li>
+  <li><code>banners</code> — independen</li>
+  <li><code>trending_topics</code> — butuh users (created_by)</li>
+  <li><code>breaking_news</code> — butuh articles</li>
+  <li><code>pages</code> — independen</li>
+  <li><code>audit_logs</code> — butuh users</li>
+  <li><code>settings</code> — independen</li>
+</ol>
+</section>
+
+<hr class="sec-divider">
+
+<section id="app-c">
+<h2 class="section-title"><span class="sec-num">C</span>Rekomendasi Urutan Pembuatan Halaman Frontend</h2>
+<ol>
+  <li>Layout dasar (navbar, footer, layout wrapper)</li>
+  <li>Design system (komponen: button, badge, card, skeleton)</li>
+  <li>Halaman artikel (konten paling krusial)</li>
+  <li>Homepage (agregasi berbagai komponen)</li>
+  <li>Halaman kategori</li>
+  <li>Halaman tag</li>
+  <li>Search page</li>
+  <li>Halaman author</li>
+  <li>Halaman indeks</li>
+  <li>Halaman statis (tentang, kontak, dll)</li>
+  <li>Halaman 404</li>
+  <li>Halaman multimedia (foto, video)</li>
+</ol>
+</section>
+
+<hr class="sec-divider">
+
+<section id="app-d">
+<h2 class="section-title"><span class="sec-num">D</span>Rekomendasi Urutan Pembuatan CMS/Admin</h2>
+<ol>
+  <li>Halaman login + auth middleware</li>
+  <li>Layout admin (sidebar, header, navigasi)</li>
+  <li>Dashboard (tampilan statis dulu)</li>
+  <li>Media library (upload + list)</li>
+  <li>CRUD Artikel (form + rich text editor)</li>
+  <li>Preview artikel</li>
+  <li>Workflow status (submit, review, approve, publish)</li>
+  <li>Manage kategori & tag</li>
+  <li>Manage users & roles</li>
+  <li>Scheduling publish (background job)</li>
+  <li>Breaking news & featured management</li>
+  <li>Trending topics management</li>
+  <li>Banner management</li>
+  <li>Revision history</li>
+  <li>Activity log</li>
+  <li>Analytics dashboard (live data)</li>
+  <li>System settings</li>
+</ol>
+</section>
+
+<hr class="sec-divider">
+
+<section id="app-e">
+<h2 class="section-title"><span class="sec-num">E</span>Rekomendasi Urutan Endpoint API</h2>
+<ol>
+  <li>Auth: POST login, POST logout, GET me</li>
+  <li>Categories: GET list, POST, PUT, DELETE</li>
+  <li>Tags: GET list, POST, PUT, DELETE</li>
+  <li>Media: POST upload, GET list, DELETE</li>
+  <li>Articles (admin): GET list, POST, PUT, PATCH status, DELETE</li>
+  <li>Articles (public): GET list, GET by slug, GET popular, GET featured</li>
+  <li>Articles: GET related, GET revisions</li>
+  <li>Search: GET search</li>
+  <li>Users: GET list, POST, PUT, DELETE</li>
+  <li>Banners: CRUD + GET by slot</li>
+  <li>Trending: CRUD + GET active</li>
+  <li>Breaking news: CRUD + GET active</li>
+  <li>Analytics: GET overview, GET article stats</li>
+  <li>Audit log: GET list</li>
+  <li>Settings: GET, PUT</li>
+  <li>Sitemap: GET sitemap.xml</li>
+</ol>
+</section>
+
+<hr class="sec-divider">
+
+<section id="app-f">
+<h2 class="section-title"><span class="sec-num">F</span>Seed Data Dummy untuk Pengujian</h2>
+
+<h3>Roles Seed</h3>
+<pre><code>super_admin, admin, editor, author, seo_editor, moderator</code></pre>
+
+<h3>Users Seed</h3>
+<pre><code>super@titikfakta.com | SuperAdmin1234  → Super Admin
+admin@titikfakta.com | Admin1234       → Admin
+editor@titikfakta.com | Editor1234     → Editor
+author1@titikfakta.com | Author1234    → Author
+author2@titikfakta.com | Author1234    → Author
+seo@titikfakta.com | Seo12345        → SEO Editor</code></pre>
+
+<h3>Kategori Seed</h3>
+<pre><code>Utama: Politik, Ekonomi, Teknologi, Olahraga, Hiburan, Gaya Hidup, Kesehatan, Pendidikan
+Sub-Politik: Nasional, Internasional, Pemilu, DPR/MPR
+Sub-Teknologi: Gadget, Internet, AI & Inovasi, Startup</code></pre>
+
+<h3>Artikel Dummy</h3>
+<ul>
+  <li>Min 10 artikel published per kategori</li>
+  <li>2 artikel dengan status Draft, 2 In Review, 1 Scheduled</li>
+  <li>1 artikel dengan is_breaking=true</li>
+  <li>1 artikel dengan is_featured=true (hero homepage)</li>
+  <li>Setiap artikel min 500 kata, 1 cover image, 3–5 tag</li>
+</ul>
+</section>
+
+<hr class="sec-divider">
+
+<section id="app-g">
+<h2 class="section-title"><span class="sec-num">G</span>Contoh Struktur Folder Project</h2>
+
+<pre><code>titikfakta/
+├── apps/
+│   ├── web/                    # Next.js public portal
+│   │   ├── app/
+│   │   │   ├── (public)/
+│   │   │   │   ├── page.tsx            # Homepage
+│   │   │   │   ├── [kategori]/
+│   │   │   │   │   ├── page.tsx        # Halaman kategori
+│   │   │   │   │   └── [slug]/
+│   │   │   │   │       └── page.tsx    # Halaman artikel
+│   │   │   │   ├── search/page.tsx
+│   │   │   │   ├── tag/[slug]/page.tsx
+│   │   │   │   └── penulis/[slug]/page.tsx
+│   │   │   └── (admin)/
+│   │   │       ├── admin/
+│   │   │       │   ├── page.tsx        # Dashboard
+│   │   │       │   ├── artikel/
+│   │   │       │   ├── kategori/
+│   │   │       │   ├── media/
+│   │   │       │   ├── users/
+│   │   │       │   └── settings/
+│   │   ├── components/
+│   │   │   ├── ui/             # Button, Badge, Card, dll
+│   │   │   ├── portal/         # ArticleCard, CategoryGrid, dll
+│   │   │   ├── admin/          # DataTable, RichEditor, dll
+│   │   │   └── layout/         # Navbar, Footer, Sidebar
+│   │   └── lib/                # API client, utils, hooks
+│   └── api/                    # Backend API (Laravel/Node)
+│       ├── src/
+│       │   ├── routes/
+│       │   ├── controllers/
+│       │   ├── services/
+│       │   ├── models/
+│       │   └── middlewares/
+├── packages/
+│   └── shared/                 # Types, constants shared
+├── database/
+│   ├── migrations/
+│   └── seeds/
+└── docs/                       # PRD, wireframes, API docs</code></pre>
+</section>
+
+<hr class="sec-divider">
+
+<section id="app-h">
+<h2 class="section-title"><span class="sec-num">H</span>Contoh Penamaan Slug, Kategori & Tag</h2>
+
+<h3>Slug Artikel</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Judul Artikel</th><th>Slug</th></tr></thead>
+<tbody>
+<tr><td>Pemerintah Naikkan BBM 10% Mulai Senin</td><td><code>pemerintah-naikkan-bbm-10-persen-mulai-senin</code></td></tr>
+<tr><td>Apple Rilis iPhone 17: Ini Spesifikasinya</td><td><code>apple-rilis-iphone-17-ini-spesifikasinya</code></td></tr>
+<tr><td>Timnas Indonesia Lolos Piala Asia 2026</td><td><code>timnas-indonesia-lolos-piala-asia-2026</code></td></tr>
+</tbody>
+</table></div>
+
+<h3>Slug Kategori</h3>
+<pre><code>politik, ekonomi, teknologi, olahraga, hiburan, gaya-hidup, kesehatan, pendidikan
+Sub: nasional, internasional, pemilu, gadget, internet, startup, ai-inovasi</code></pre>
+
+<h3>Contoh Tag</h3>
+<pre><code>bbm, jokowi, pilkada-2024, iphone, openai, timnas, persib, bpjs, 
+inflasi, ojk, saham, resesi, covid, vaksin, pendidikan-indonesia</code></pre>
+</section>
+
+<hr class="sec-divider">
+
+<section id="app-i">
+<h2 class="section-title"><span class="sec-num">I</span>Editorial Guideline Singkat untuk Author</h2>
+
+<div class="callout">
+  <div class="callout-title">Panduan Penulisan TitikFakta</div>
+  <p>Panduan ini wajib diikuti oleh seluruh jurnalis/author TitikFakta untuk menjaga standar kualitas dan konsistensi konten.</p>
+</div>
+
+<h3>Struktur Berita</h3>
+<ol>
+  <li><strong>Lead (paragraf 1):</strong> Jawab 5W1H — siapa, apa, kapan, di mana, mengapa, bagaimana. Maksimal 2 kalimat.</li>
+  <li><strong>Body:</strong> Kembangkan detail, kutipan sumber, konteks. 1 ide per paragraf. Maks 4 kalimat per paragraf.</li>
+  <li><strong>Closing:</strong> Informasi tambahan, rencana ke depan, atau kutipan penutup yang kuat.</li>
+</ol>
+
+<h3>Judul Berita</h3>
+<ul>
+  <li>Maksimal 12 kata, langsung pada inti berita</li>
+  <li>Tidak clickbait; judul harus mencerminkan isi konten</li>
+  <li>Gunakan kata kerja aktif (bukan "Terjadi..." tapi "Polisi Tangkap...")</li>
+  <li>Hindari tanda seru; hindari subjektivitas di judul</li>
+</ul>
+
+<h3>Sumber & Verifikasi</h3>
+<ul>
+  <li>Minimal 2 sumber untuk setiap klaim utama</li>
+  <li>Sebutkan identitas sumber secara jelas</li>
+  <li>Pisahkan fakta dari opini</li>
+  <li>Hyperlink ke sumber resmi bila perlu</li>
+</ul>
+
+<h3>Gambar</h3>
+<ul>
+  <li>Gunakan gambar relevan, bukan gambar ilustrasi menyesatkan</li>
+  <li>Caption wajib: isi, kredit/sumber</li>
+  <li>Tidak ada gambar korban kecelakaan/kekerasan tanpa blur yang cukup</li>
+</ul>
+
+<h3>Kata-kata yang Dihindari</h3>
+<ul>
+  <li>Kata berlebihan: "mencengangkan", "luar biasa", "viral"</li>
+  <li>Asumsi tanpa konfirmasi: "diduga kuat", "kemungkinan besar" tanpa dasar</li>
+  <li>Bahasa diskriminatif terkait suku, agama, ras, dan gender</li>
+</ul>
+</section>
+
+<hr class="sec-divider">
+
+<section id="app-j">
+<h2 class="section-title"><span class="sec-num">J</span>Daftar Test Scenario QA/UAT</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Test Case</th><th>Expected Result</th><th>Priority</th></tr></thead>
+<tbody>
+<tr><td>TC-001</td><td>Author membuat artikel baru dan simpan draft</td><td>Status = Draft, tersimpan di database</td><td><span class="badge badge-red">Kritis</span></td></tr>
+<tr><td>TC-002</td><td>Author kirim artikel ke review</td><td>Status = In Review, Editor mendapat notifikasi</td><td><span class="badge badge-red">Kritis</span></td></tr>
+<tr><td>TC-003</td><td>Editor approve artikel → artikel published</td><td>Status = Published, muncul di homepage</td><td><span class="badge badge-red">Kritis</span></td></tr>
+<tr><td>TC-004</td><td>Author coba publish sendiri tanpa editor</td><td>Aksi ditolak, status tidak berubah</td><td><span class="badge badge-red">Kritis</span></td></tr>
+<tr><td>TC-005</td><td>Login dengan password salah 5 kali</td><td>Akun terkunci 15 menit</td><td><span class="badge badge-red">Kritis</span></td></tr>
+<tr><td>TC-006</td><td>Upload gambar melebihi 5MB</td><td>Error: "Ukuran file melebihi batas"</td><td><span class="badge badge-own">Tinggi</span></td></tr>
+<tr><td>TC-007</td><td>Buka halaman artikel di mobile 375px</td><td>Layout sempurna, tidak ada elemen overflow</td><td><span class="badge badge-own">Tinggi</span></td></tr>
+<tr><td>TC-008</td><td>Cari artikel dengan keyword yang ada</td><td>Hasil relevan muncul &lt; 1 detik</td><td><span class="badge badge-own">Tinggi</span></td></tr>
+<tr><td>TC-009</td><td>Cari artikel dengan keyword kosong</td><td>Tidak redirect, tampil instruksi pencarian</td><td><span class="badge badge-own">Tinggi</span></td></tr>
+<tr><td>TC-010</td><td>Set scheduled publish 5 menit ke depan</td><td>Artikel publish otomatis tepat waktu</td><td><span class="badge badge-own">Tinggi</span></td></tr>
+<tr><td>TC-011</td><td>Validasi Google Rich Results Test untuk halaman artikel</td><td>Tidak ada error di structured data</td><td><span class="badge badge-own">Tinggi</span></td></tr>
+<tr><td>TC-012</td><td>Share artikel ke WhatsApp</td><td>Link + judul + gambar preview tampil di WA</td><td><span class="badge badge-own">Tinggi</span></td></tr>
+<tr><td>TC-013</td><td>Akses halaman /admin tanpa login</td><td>Redirect ke /admin/login</td><td><span class="badge badge-red">Kritis</span></td></tr>
+<tr><td>TC-014</td><td>Editor hapus artikel yang bukan miliknya</td><td>Konfirmasi dulu; logged di audit log</td><td><span class="badge badge-own">Tinggi</span></td></tr>
+<tr><td>TC-015</td><td>Buka /sitemap.xml</td><td>Tampil XML valid dengan semua artikel published</td><td><span class="badge badge-own">Tinggi</span></td></tr>
+<tr><td>TC-016</td><td>Lighthouse audit pada halaman artikel</td><td>Performance ≥ 90, SEO = 100, Accessibility ≥ 90</td><td><span class="badge badge-own">Tinggi</span></td></tr>
+<tr><td>TC-017</td><td>Auto-save saat menulis di editor</td><td>Toast "Tersimpan otomatis" muncul tiap 60 detik</td><td><span class="badge badge-partial">Sedang</span></td></tr>
+<tr><td>TC-018</td><td>Buka halaman URL artikel yang sudah dihapus</td><td>Tampil halaman 404 custom</td><td><span class="badge badge-partial">Sedang</span></td></tr>
+<tr><td>TC-019</td><td>Breaking news diaktifkan oleh editor</td><td>Bar merah muncul di semua halaman publik</td><td><span class="badge badge-own">Tinggi</span></td></tr>
+<tr><td>TC-020</td><td>Slug artikel sama dengan yang sudah ada</td><td>Sistem auto-append -2, -3, dst. Tidak error</td><td><span class="badge badge-own">Tinggi</span></td></tr>
+</tbody>
+</table></div>
+</section>
+
+<!-- END OF CONTENT -->
+<div style="margin-top:4rem;padding-top:2rem;border-top:3px solid var(--ink);text-align:center;">
+  <p style="font-family:var(--mono);font-size:0.7rem;color:var(--gray-mid);letter-spacing:2px;text-transform:uppercase;">
+    PRD TitikFakta v1.0 — Dokumen ini bersifat konfidensial dan ditujukan untuk tim internal.
+  </p>
+  <p style="font-family:var(--display);font-size:1.5rem;font-weight:700;color:var(--ink);margin-top:0.5rem;">
+    <span style="color:var(--red)">Titik</span>Fakta
+  </p>
+</div>
+
+</div><!-- end content-wrap -->
+</main>
+
+<script>
+// Reading progress bar
+const bar = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+  bar.style.width = pct + '%';
+});
+
+// Sidebar active link
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('#sidebar nav a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

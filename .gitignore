@@ -1,0 +1,30 @@
+*.log
+.DS_Store
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# Backend
+/backend/.env
+/backend/.env.backup
+/backend/.env.production
+/backend/public/build
+/backend/public/hot
+/backend/public/storage
+/backend/storage/*.key
+/backend/storage/pail
+/backend/vendor
+
+# Frontend
+/frontend/node_modules
+/frontend/dist
+/frontend/.env
