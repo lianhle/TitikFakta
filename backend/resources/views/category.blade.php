@@ -7,7 +7,7 @@
     
     <!-- Category Header -->
     <div class="mb-10 pb-8 border-b border-grayLight">
-        <nav class="flex text-xs font-mono text-grayMid mb-4" aria-label="Breadcrumb">
+        <nav class="flex text-xs font-mono text-grayDark mb-4" aria-label="Breadcrumb">
             <ol class="inline-flex items-center space-x-1 md:space-x-3">
                 <li class="inline-flex items-center">
                     <a href="{{ route('home') }}" class="hover:text-brand transition-colors">Beranda</a>
@@ -57,7 +57,7 @@
                             <img src="{{ $article->cover_image ? (Str::startsWith($article->cover_image, ['http://', 'https://']) ? $article->cover_image : asset('storage/' . ltrim($article->cover_image, '/'))) : 'https://via.placeholder.com/600x450.png?text=No+Image' }}" alt="{{ $article->title }}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
                         </a>
                         <div class="flex-1 flex flex-col">
-                            <div class="flex items-center text-xs font-mono text-grayMid mb-2 space-x-3">
+                            <div class="flex items-center text-xs font-mono text-grayDark mb-2 space-x-3">
                                 <span class="font-bold text-brand uppercase tracking-widest">{{ $article->category->name }}</span>
                                 <span class="w-1 h-1 rounded-full bg-grayLight"></span>
                                 <span>{{ $article->published_at ? $article->published_at->diffForHumans() : '' }}</span>
@@ -73,7 +73,7 @@
                         </div>
                     </article>
                 @empty
-                    <p class="text-grayMid italic">Belum ada artikel di kategori ini.</p>
+                    <p class="text-grayDark italic">Belum ada artikel di kategori ini.</p>
                 @endforelse
             </div>
 

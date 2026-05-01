@@ -10,22 +10,63 @@ class FrontendController extends Controller
 {
     public function index()
     {
-        // Mengambil kategori aktif beserta artikel terbarunya menggunakan eager loading
-        // Menghindari N+1 Query
+        // Kategori beserta 4 artikel (untuk grid kategori)
         $categories = Category::active()->with(['articles' => function($query) {
             $query->where('status', 'published')
                   ->orderBy('created_at', 'desc');
         }])->ordered()->get();
 
-        // Filter kategori yang memiliki artikel dan batasi 2 artikel per kategori
         $groupedCategories = $categories->map(function($category) {
-            $category->setRelation('articles', $category->articles->take(2));
+            $category->setRelation('articles', $category->articles->take(4));
             return $category;
         })->filter(function($category) {
             return $category->articles->count() > 0;
         });
 
-        return view('welcome', compact('groupedCategories'));
+        // Headline (Artikel Featured atau Terbaru)
+        $headlineArticles = Article::with(['category', 'author'])
+            ->published()
+            ->where('is_featured', true)
+            ->latest()
+            ->take(5)
+            ->get();
+            
+        // Fallback jika tidak ada featured
+        if ($headlineArticles->count() < 5) {
+            $additional = Article::with(['category', 'author'])
+                ->published()
+                ->whereNotIn('id', $headlineArticles->pluck('id'))
+                ->latest()
+                ->take(5 - $headlineArticles->count())
+                ->get();
+            $headlineArticles = $headlineArticles->concat($additional);
+        }
+
+        // Berita Terkini
+        $latestArticles = Article::with(['category', 'author'])
+            ->published()
+            ->whereNotIn('id', $headlineArticles->pluck('id')->take(1)) // exclude only the main hero
+            ->latest()
+            ->take(6)
+            ->get();
+
+        // Terpopuler (Bulan ini)
+        $popularArticles = Article::with('category')
+            ->published()
+            ->orderByDesc('view_count')
+            ->take(5)
+            ->get();
+
+        // Trending Topic (Tag Populer)
+        $trendingTags = \App\Models\Tag::withCount(['articles' => function($q) {
+                $q->published();
+            }])
+            ->having('articles_count', '>', 0)
+            ->orderByDesc('articles_count')
+            ->take(7)
+            ->get();
+
+        return view('welcome', compact('groupedCategories', 'headlineArticles', 'latestArticles', 'popularArticles', 'trendingTags'));
     }
 
     public function article($slug)
@@ -51,7 +92,7 @@ class FrontendController extends Controller
 
     public function category($slug)
     {
-        $category = Category::where('slug', $slug)->firstOrFail();
+        $category = Category::active()->where('slug', $slug)->firstOrFail();
         
         $articles = Article::with(['category', 'author'])
             ->published()

@@ -9,11 +9,11 @@
             Hasil Pencarian
         </h1>
         @if(!empty($query))
-        <p class="text-grayLight text-lg">
+        <p class="text-grayDark text-lg">
             Menampilkan hasil untuk kata kunci: <span class="font-semibold text-ink">"{{ $query }}"</span>
         </p>
         @else
-        <p class="text-grayLight text-lg">
+        <p class="text-grayDark text-lg">
             Silakan masukkan kata kunci untuk mencari artikel.
         </p>
         @endif
@@ -29,7 +29,7 @@
                                 <img src="{{ Str::startsWith($article->cover_image, ['http://', 'https://']) ? $article->cover_image : asset('storage/' . ltrim($article->cover_image, '/')) }}" alt="{{ $article->title }}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
                             @else
                                 <div class="w-full h-full bg-grayDark/10 flex items-center justify-center transform group-hover:scale-105 transition-transform duration-500">
-                                    <span class="text-grayLight">No Image</span>
+                                    <span class="text-grayDark">No Image</span>
                                 </div>
                             @endif
                             <div class="absolute inset-0 bg-ink/10 group-hover:bg-transparent transition-colors duration-300"></div>
@@ -40,7 +40,7 @@
                                 <a href="{{ route('category.show', $article->category->slug) }}" class="text-xs font-bold uppercase tracking-wider text-brand hover:text-brandDark">
                                     {{ $article->category->name }}
                                 </a>
-                                <span class="text-xs text-grayLight">
+                                <span class="text-xs text-grayDark">
                                     {{ $article->published_at->translatedFormat('d M Y') }}
                                 </span>
                             </div>
@@ -51,7 +51,7 @@
                                 </a>
                             </h2>
                             
-                            <p class="text-grayLight text-sm line-clamp-3 mb-4">
+                            <p class="text-grayDark text-sm line-clamp-3 mb-4">
                                 {{ $article->excerpt ?? Str::limit(strip_tags($article->body), 150) }}
                             </p>
                         </div>
@@ -64,11 +64,11 @@
             </div>
         @else
             <div class="bg-grayDark/5 rounded-2xl p-12 text-center">
-                <svg class="w-16 h-16 text-grayLight mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-16 h-16 text-grayDark mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
                 <h3 class="text-xl font-bold text-ink mb-2">Tidak ada hasil yang ditemukan</h3>
-                <p class="text-grayLight">
+                <p class="text-grayDark">
                     Kami tidak dapat menemukan artikel yang cocok dengan kata kunci "{{ $query }}".<br>
                     Silakan coba dengan kata kunci lain.
                 </p>

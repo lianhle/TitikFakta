@@ -73,29 +73,40 @@
         {{-- Cover Image --}}
         <div class="card" style="padding:1.25rem;">
             <label class="form-label">Gambar Cover</label>
-            <div id="drop-zone" style="border:2px dashed #e2e8f0; border-radius:10px; padding:2rem; text-align:center; cursor:pointer; transition:border-color 0.2s;"
-                 ondragover="event.preventDefault(); this.style.borderColor='#c0392b'"
-                 ondragleave="this.style.borderColor='#e2e8f0'"
+
+            <input type="file" id="cover_image" name="cover_image" accept="image/*" style="display:none;" onchange="previewImage(event)">
+            <input type="hidden" name="cover_image_url" id="cover_image_url" value="{{ old('cover_image_url', '') }}">
+
+            <div id="drop-zone"
+                 style="border:2px dashed #e2e8f0; border-radius:10px; padding:2rem; text-align:center; cursor:pointer; transition:border-color 0.2s, background 0.2s; {{ old('cover_image_url') ? 'display:none;' : 'display:block;' }}"
+                 ondragenter="event.preventDefault(); this.style.borderColor='#c0392b'; this.style.background='#fff5f5';"
+                 ondragover="event.preventDefault(); this.style.borderColor='#c0392b'; this.style.background='#fff5f5';"
+                 ondragleave="this.style.borderColor='#e2e8f0'; this.style.background='';"
                  ondrop="handleDrop(event)"
                  onclick="document.getElementById('cover_image').click()">
                 <svg style="width:2.5rem; height:2.5rem; color:#cbd5e1; margin:0 auto 0.75rem;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                 </svg>
-                <p style="font-size:0.85rem; color:#64748b; margin-bottom:0.25rem;">Klik atau seret gambar ke sini</p>
+                <p style="font-size:0.85rem; color:#64748b; margin-bottom:0.25rem;">Klik, seret gambar ke sini, atau drop gambar dari browser</p>
                 <p style="font-size:0.75rem; color:#94a3b8;">JPG, PNG, WebP — Maks. 5MB</p>
             </div>
-            <input type="file" id="cover_image" name="cover_image" accept="image/*" style="display:none;" onchange="previewImage(event)">
-            
-            <div id="image-preview" style="display:none; margin-top:0.75rem; position:relative; border-radius:8px; overflow:hidden; border:1px solid #e2e8f0;">
-                <img id="preview-img" src="" style="width:100%; display:block; object-fit:cover; max-height:300px;">
-                <div style="position:absolute; inset:0; background:rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity 0.2s; cursor:pointer;"
-                     onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0'">
-                    <button type="button" onclick="clearImage()" style="background:#ef4444; border:none; color:#fff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600; cursor:pointer; box-shadow:0 4px 6px rgba(0,0,0,0.1);">
-                        ✕ Hapus Gambar
+
+            <div id="image-preview" style="display:{{ old('cover_image_url') ? 'block' : 'none' }}; margin-top:0.5rem; border-radius:8px; overflow:hidden; border:1px solid #e2e8f0;">
+                <img id="preview-img" src="{{ old('cover_image_url', '') }}"
+                     style="width:100%; display:block; object-fit:cover; max-height:300px; min-height:180px; background:#f1f5f9;"
+                     onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22800%22%20height%3D%22400%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23e2e8f0%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%2364748b%22%20font-family%3D%22sans-serif%22%20font-size%3D%2220%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3EGambar%20Tidak%20Ditemukan%3C%2Ftext%3E%3C%2Fsvg%3E';">
+                <div style="display:flex; gap:0.5rem; padding:0.6rem 0.75rem; background:rgba(15,23,42,0.75); align-items:center;">
+                    <button type="button" onclick="document.getElementById('cover_image').click()"
+                            style="flex:1; background:#3b82f6; border:none; color:#fff; padding:0.4rem 0.75rem; border-radius:6px; font-size:0.8rem; font-weight:600; cursor:pointer;">
+                        🔄 Ganti Gambar
+                    </button>
+                    <button type="button" onclick="clearImage()"
+                            style="flex:1; background:#ef4444; border:none; color:#fff; padding:0.4rem 0.75rem; border-radius:6px; font-size:0.8rem; font-weight:600; cursor:pointer;">
+                        🗑 Hapus Gambar
                     </button>
                 </div>
             </div>
-            
+
             <div style="margin-top:0.75rem;">
                 <label class="form-label">Caption Gambar</label>
                 <input type="text" name="cover_caption" class="form-input" placeholder="Sumber / keterangan gambar..." value="{{ old('cover_caption') }}">
@@ -285,19 +296,9 @@ function handleStatusChange(val) {
 function previewImage(e) {
     const file = e.target.files[0];
     if (!file) return;
-    
-    if (!file.type.startsWith('image/')) {
-        alert('File harus berupa gambar!');
-        clearImage();
-        return;
-    }
-    
-    if (file.size > 5 * 1024 * 1024) {
-        alert('Ukuran file maksimal 5MB!');
-        clearImage();
-        return;
-    }
-    
+    if (!file.type.startsWith('image/')) { alert('File harus berupa gambar!'); document.getElementById('cover_image').value=''; return; }
+    if (file.size > 5 * 1024 * 1024) { alert('Ukuran file maksimal 5MB!'); document.getElementById('cover_image').value=''; return; }
+    document.getElementById('cover_image_url').value = '';
     const previewUrl = URL.createObjectURL(file);
     document.getElementById('preview-img').src = previewUrl;
     document.getElementById('image-preview').style.display = 'block';
@@ -306,20 +307,58 @@ function previewImage(e) {
 
 function clearImage() {
     document.getElementById('cover_image').value = '';
-    document.getElementById('image-preview').style.display = 'none';
+    document.getElementById('cover_image_url').value = '';
     document.getElementById('preview-img').src = '';
+    document.getElementById('image-preview').style.display = 'none';
     document.getElementById('drop-zone').style.display = 'block';
 }
 
 function handleDrop(e) {
     e.preventDefault();
     document.getElementById('drop-zone').style.borderColor = '#e2e8f0';
-    const file = e.dataTransfer.files[0];
-    if (file && file.type.startsWith('image/')) {
+    document.getElementById('drop-zone').style.background = '';
+
+    // Local file drop
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        const file = e.dataTransfer.files[0];
+        if (!file.type.startsWith('image/')) { alert('File harus berupa gambar!'); return; }
         const dt = new DataTransfer();
         dt.items.add(file);
         document.getElementById('cover_image').files = dt.files;
         previewImage({ target: { files: [file] } });
+        return;
+    }
+
+    // External URL drop
+    let imageUrl = '';
+    const htmlData = e.dataTransfer.getData('text/html');
+    if (htmlData) {
+        const doc = new DOMParser().parseFromString(htmlData, 'text/html');
+        const img = doc.querySelector('img');
+        if (img && img.src) imageUrl = img.src;
+    }
+    if (!imageUrl) {
+        const uri = e.dataTransfer.getData('text/uri-list');
+        if (uri) imageUrl = uri.split('\n')[0].trim();
+    }
+    if (!imageUrl) {
+        const txt = e.dataTransfer.getData('text/plain');
+        if (txt && /^https?:\/\//.test(txt)) imageUrl = txt.trim();
+    }
+    if (imageUrl && imageUrl.startsWith('http')) {
+        document.getElementById('cover_image').value = '';
+        document.getElementById('cover_image_url').value = imageUrl;
+        const previewImg = document.getElementById('preview-img');
+        previewImg.onerror = function() {
+            alert('Gambar dari URL tidak bisa dimuat. Silakan simpan dulu lalu upload.');
+            clearImage();
+            this.onerror = null;
+        };
+        previewImg.src = imageUrl;
+        document.getElementById('image-preview').style.display = 'block';
+        document.getElementById('drop-zone').style.display = 'none';
+    } else {
+        alert('Tidak dapat mengenali format gambar yang ditarik.');
     }
 }
 

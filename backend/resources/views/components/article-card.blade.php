@@ -3,7 +3,7 @@
     'featured' => false
 ])
 
-<article class="flex flex-col h-full bg-white border border-grayLight rounded overflow-hidden hover:shadow-lg transition-shadow duration-300">
+<article class="flex flex-col h-full bg-white border border-grayLight rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300">
     <!-- Image -->
     <a href="{{ route('article.show', $article->slug ?? '#') }}" class="block relative aspect-[16/9] overflow-hidden group">
         <img 
@@ -22,7 +22,7 @@
     <!-- Content -->
     <div class="p-5 flex flex-col flex-grow">
         <!-- Meta: Date & Read Time -->
-        <div class="flex items-center text-xs font-mono text-grayMid mb-3 space-x-3">
+        <div class="flex items-center text-xs font-mono text-grayDark mb-3 space-x-3">
             <span>{{ $article->published_at ? $article->published_at->diffForHumans() : 'Hari ini' }}</span>
             <span class="w-1 h-1 rounded-full bg-grayLight"></span>
             <span>{{ $article->read_time_min ?? '3' }} mnt baca</span>

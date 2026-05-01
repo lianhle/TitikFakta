@@ -10,6 +10,7 @@ use App\Models\Media;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 
 class ArticleController extends Controller
@@ -92,6 +93,27 @@ class ArticleController extends Controller
         if ($request->hasFile('cover_image')) {
             $validated['cover_image'] = $request->file('cover_image')
                 ->store('articles/covers', 'public');
+        } elseif ($request->filled('cover_image_url')) {
+            $url = $request->input('cover_image_url');
+            if (filter_var($url, FILTER_VALIDATE_URL) && Str::startsWith($url, ['http://', 'https://'])) {
+                try {
+                    $response = \Illuminate\Support\Facades\Http::timeout(10)->get($url);
+                    if ($response->successful()) {
+                        $contents = $response->body();
+                        $info = getimagesizefromstring($contents);
+                        if ($info && in_array($info['mime'], ['image/jpeg', 'image/png', 'image/webp', 'image/gif'])) {
+                            if (strlen($contents) <= 5 * 1024 * 1024) {
+                                $ext = image_type_to_extension($info[2]);
+                                $filename = 'articles/covers/' . Str::random(40) . $ext;
+                                Storage::disk('public')->put($filename, $contents);
+                                $validated['cover_image'] = $filename;
+                            }
+                        }
+                    }
+                } catch (\Exception $e) {
+                    // Ignore, article saved without cover
+                }
+            }
         }
 
         // Handle video
@@ -181,6 +203,36 @@ class ArticleController extends Controller
                 Storage::disk('public')->delete($article->cover_image);
             }
             $updateData['cover_image'] = $request->file('cover_image')->store('articles/covers', 'public');
+        } elseif ($request->filled('cover_image_url') && $request->input('remove_cover_image') != '1') {
+            $url = $request->input('cover_image_url');
+            if (filter_var($url, FILTER_VALIDATE_URL)) {
+                try {
+                    $response = \Illuminate\Support\Facades\Http::timeout(10)->get($url);
+                    if ($response->successful()) {
+                        $contents = $response->body();
+                        $info = getimagesizefromstring($contents);
+                        if ($info && in_array($info['mime'], ['image/jpeg', 'image/png', 'image/webp', 'image/gif'])) {
+                            if (strlen($contents) <= 5 * 1024 * 1024) { // Max 5MB
+                                $extension = image_type_to_extension($info[2]);
+                                $filename = 'articles/covers/' . \Illuminate\Support\Str::random(40) . $extension;
+                                \Illuminate\Support\Facades\Storage::disk('public')->put($filename, $contents);
+                                
+                                if ($article->cover_image && !\Illuminate\Support\Str::startsWith($article->cover_image, ['http://', 'https://']) && \Illuminate\Support\Facades\Storage::disk('public')->exists($article->cover_image)) {
+                                    \Illuminate\Support\Facades\Storage::disk('public')->delete($article->cover_image);
+                                }
+                                $updateData['cover_image'] = $filename;
+                            }
+                        }
+                    }
+                } catch (\Exception $e) {
+                    // Ignore, fallback to existing image
+                }
+            }
+        } elseif ($request->input('remove_cover_image') == '1') {
+            if ($article->cover_image && !Str::startsWith($article->cover_image, ['http://', 'https://']) && Storage::disk('public')->exists($article->cover_image)) {
+                Storage::disk('public')->delete($article->cover_image);
+            }
+            $updateData['cover_image'] = null;
         }
 
         // Handle video
@@ -221,17 +273,18 @@ class ArticleController extends Controller
 
         $article->update($updateData);
 
-        if ($request->has('tags')) {
-            $tagIds = [];
-            foreach ((array) $request->tags as $tagName) {
+        $tagIds = [];
+        if ($request->has('tags') && is_array($request->tags)) {
+            foreach ($request->tags as $tagName) {
+                if (trim($tagName) === '') continue;
                 $tag = Tag::firstOrCreate(
                     ['slug' => Str::slug($tagName)],
-                    ['name' => $tagName]
+                    ['name' => trim($tagName)]
                 );
                 $tagIds[] = $tag->id;
             }
-            $article->tags()->sync($tagIds);
         }
+        $article->tags()->sync($tagIds);
 
         return redirect()->route('admin.articles.index')
             ->with('success', 'Artikel berhasil diperbarui.');

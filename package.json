@@ -1,0 +1,30 @@
+{
+  "name": "titikfakta",
+  "version": "1.0.0",
+  "description": "TitikFakta adalah platform portal berita digital berbasis web yang dirancang untuk menyajikan informasi terkini dengan cepat, tepat, dan terpercaya. Proyek ini dilengkapi dengan Content Management System (CMS) internal bagi redaksi untuk manajemen artikel secara komprehensif.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "concurrently \"cd backend && php artisan serve\" \"cd frontend && npm run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lianhle/TitikFakta.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/lianhle/TitikFakta/issues"
+  },
+  "homepage": "https://github.com/lianhle/TitikFakta#readme",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
